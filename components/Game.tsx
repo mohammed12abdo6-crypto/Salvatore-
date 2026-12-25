@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { categories, characters, questions, type Cat, type Lang, type Level, type Q } from "@/lib/questions";
+import Board from "./Board";
+import { openQuestions, categories, characters, questions, type Cat, type Lang, type Level, type Q } from "@/lib/questions";
 import { tr, ui } from "@/lib/i18n";
 import { getScores, saveScore, type Score } from "@/lib/scores";
 
@@ -22,7 +23,7 @@ const chip = (on: boolean) =>
 
 export default function Game() {
   const [lang, setLang] = useState<Lang>("en");
-  const [screen, setScreen] = useState<"home" | "play" | "end" | "board">("home");
+  const [screen, setScreen] = useState<"home" | "play" | "end" | "board" | "teams">("home");
   const [mode, setMode] = useState<Mode>("classic");
   const [cat, setCat] = useState<Cat | "all">("all");
   const [level, setLevel] = useState<Level>(0);
@@ -97,9 +98,9 @@ export default function Game() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-5 px-4 py-5">
       <header className="flex items-center justify-between gap-2">
-        <button onClick={() => setScreen("home")} className="text-xl font-black text-purple-400">{t(ui.title)}</button>
+        <button onClick={() => { if (screen !== "teams" || confirm(t("Leave the board? The game will be lost.|الخروج من اللوحة؟ ستضيع اللعبة."))) setScreen("home"); }} className="text-xl font-black text-purple-400">{t(ui.title)}</button>
         <div className="flex gap-2">
-          <button onClick={openBoard} aria-label={t(ui.board)} className={chip(false)}>🏆</button>
+          {screen !== "teams" && <button onClick={openBoard} aria-label={t(ui.board)} className={chip(false)}>🏆</button>}
           <button onClick={toggleLang} className={chip(false)}>{lang === "en" ? "العربية" : "English"}</button>
         </div>
       </header>
@@ -107,6 +108,10 @@ export default function Game() {
       {screen === "home" && (
         <>
           <p className="text-lg text-zinc-300">{t(ui.tagline)}</p>
+          <button onClick={() => setScreen("teams")} className="w-full rounded-2xl border border-purple-400 bg-gradient-to-br from-purple-700 to-purple-950 p-5 text-start">
+            <span className="block text-xl font-black">🎲 {t("Question board|لوحة الأسئلة")}</span>
+            <span className="text-sm text-purple-100">{t("2 teams · 6 categories · bomb and double points|فريقان · 6 فئات · قنبلة ونقاط مضاعفة")}</span>
+          </button>
           <section className={card}>
             <h2 className="mb-2 text-sm text-zinc-400">{t(ui.mode)}</h2>
             <div className="grid grid-cols-2 gap-2">
@@ -119,7 +124,7 @@ export default function Game() {
             <h2 className="mb-2 text-sm text-zinc-400">{t(ui.category)}</h2>
             <div className="grid grid-cols-2 gap-2">
               <button aria-pressed={cat === "all"} onClick={() => setCat("all")} className={`col-span-2 ${chip(cat === "all")}`}>✨ {t(ui.all)}</button>
-              {categories.map(c => (
+              {categories.filter(c => !openQuestions.some(o => o.cat === c.id)).map(c => (
                 <button key={c.id} aria-pressed={cat === c.id} onClick={() => setCat(c.id)} className={chip(cat === c.id)}>{c.icon} {t(c.name)}</button>
               ))}
             </div>
@@ -135,6 +140,8 @@ export default function Game() {
           <button onClick={start} disabled={!pool.length} className={`${primary} disabled:opacity-40`}>{t(ui.start)}</button>
         </>
       )}
+
+      {screen === "teams" && <Board lang={lang} />}
 
       {screen === "play" && q && (
         <>

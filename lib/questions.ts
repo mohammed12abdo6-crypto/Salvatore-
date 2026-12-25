@@ -1,6 +1,6 @@
 export type Lang = "en" | "ar";
 export type Level = 0 | 1 | 2 | 3;
-export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl";
+export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
 export type Q = { cat: Cat; level: Level; q: string; a: string[] };
@@ -12,6 +12,12 @@ export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "st", name: "Stranger Things|أشياء غريبة", icon: "🔦" },
   { id: "val", name: "Valorant|فالورانت", icon: "🎯" },
   { id: "rl", name: "Rocket League|روكيت ليق", icon: "🚗" },
+  { id: "bb", name: "Breaking Bad|بريكنق باد", icon: "⚗️" },
+  { id: "pb", name: "Prison Break|بريزون بريك", icon: "⛓️" },
+  { id: "sq", name: "Squid Game|لعبة الحبار", icon: "🦑" },
+  { id: "aot", name: "Attack on Titan|هجوم العمالقة", icon: "⚔️" },
+  { id: "nar", name: "Naruto|ناروتو", icon: "🍥" },
+  { id: "fb", name: "Football|كرة القدم", icon: "⚽" },
 ];
 
 const make = (cat: Cat, rows: [Level, string, ...string[]][]): Q[] =>
@@ -153,5 +159,85 @@ export const characters: Q[] = [
   ...make("rl", [
     [0, "Rocket League's best-known car body / Compact / Favourite of many pros|أشهر سيارة في اللعبة / صغيرة الحجم / مفضلة المحترفين", "Octane", "Merc", "Paladin", "Breakout"],
     [2, "Car body / Long and flat / Its relative is the Dominus GT|سيارة / طويلة ومسطحة / لها نسخة باسم GT", "Dominus", "Octane", "Venom", "Hotshot"],
+  ]),
+];
+
+// Open-answer questions for the newer categories: "question/answer". Order: 3 easy, 3 medium, 2 hard, 2 impossible.
+const LEVEL_ORDER: Level[] = [0, 0, 0, 1, 1, 1, 2, 2, 3, 3];
+const open = (cat: Cat, rows: string[]): Q[] =>
+  rows.map((row, i) => { const [q, a] = row.split("/"); return { cat, level: LEVEL_ORDER[i], q, a: [a] }; });
+
+export const openQuestions: Q[] = [
+  ...open("bb", [
+    "What is Walter White's alias?|ما اللقب المستعار لوالتر وايت؟/Heisenberg|هايزنبرغ",
+    "What subject does Walter teach?|ما المادة التي يدرّسها والتر؟/Chemistry|الكيمياء",
+    "Who is Walter's young partner?|من شريك والتر الشاب؟/Jesse Pinkman|جيسي بينكمان",
+    "What is Walter's wife called?|ما اسم زوجة والتر؟/Skyler|سكايلر",
+    "Who is the crooked lawyer?|من المحامي المحتال؟/Saul Goodman|سول جودمان",
+    "What colour is Walter's famous product?|ما لون منتج والتر الشهير؟/Blue|أزرق",
+    "What is Gus Fring's restaurant chain called?|ما اسم سلسلة مطاعم غاس فرينغ؟/Los Pollos Hermanos",
+    "Who is Walter's DEA brother-in-law?|من صهر والتر الذي يعمل في مكافحة المخدرات؟/Hank|هانك",
+    "What is Jesse's girlfriend in season 2 called?|ما اسم حبيبة جيسي في الموسم الثاني؟/Jane|جين",
+    "In which city is the show set?|في أي مدينة تدور الأحداث؟/Albuquerque|ألباكيركي",
+  ]),
+  ...open("pb", [
+    "Who is Michael Scofield's brother?|من أخو مايكل سكوفيلد؟/Lincoln Burrows|لينكولن بوروز",
+    "Where did Michael hide the prison plans?|أين أخفى مايكل مخطط السجن؟/In his tattoo|في الوشم",
+    "Which crime is Lincoln sentenced to die for: theft, or murder?|حُكم على لينكولن بالإعدام بسبب سرقة أم قتل؟/Murder|قتل",
+    "What is the season 1 prison called?|ما اسم السجن في الموسم الأول؟/Fox River|فوكس ريفر",
+    "Who is Michael's first cellmate friend?|من صديق مايكل وزميل زنزانته؟/Sucre|سوكري",
+    "What is Michael's profession?|ما مهنة مايكل؟/Structural engineer|مهندس إنشائي",
+    "What is the prison doctor's name?|ما اسم طبيبة السجن؟/Sara Tancredi|سارة تانكريدي",
+    "What is Theodore Bagwell's nickname?|ما لقب ثيودور باغويل؟/T-Bag|تي باق",
+    "What is the season 3 prison in Panama called?|ما اسم سجن بنما في الموسم الثالث؟/Sona|سونا",
+    "What is the secret organisation called?|ما اسم المنظمة السرية؟/The Company|الشركة",
+  ]),
+  ...open("sq", [
+    "What is the first game in season 1?|ما أول لعبة في الموسم الأول؟/Red Light, Green Light|الضوء الأحمر والأخضر",
+    "What colour are the guards' suits?|ما لون ملابس الحراس؟/Pink|وردي",
+    "What is Gi-hun's player number?|ما رقم اللاعب جي هون؟/456",
+    "What candy is used in the honeycomb game?|ما الحلوى المستخدمة في لعبة قرص العسل؟/Dalgona|دالغونا",
+    "What number does the old man wear?|ما رقم الرجل العجوز؟/001",
+    "What shape is on the mask of the lowest-rank guards?|ما الشكل على قناع أدنى الحراس رتبة؟/Circle|دائرة",
+    "What are the bridge game panels made of?|مم صُنعت ألواح لعبة الجسر؟/Glass|الزجاج",
+    "Who is the police officer looking for his brother?|من الشرطي الباحث عن أخيه؟/Hwang Jun-ho|هوانغ جون هو",
+    "What is the season 1 prize in won?|كم قيمة جائزة الموسم الأول بالوون؟/45.6 billion|45.6 مليار",
+    "Which country is Ali from?|من أي دولة علي؟/Pakistan|باكستان",
+  ]),
+  ...open("aot", [
+    "Who is the main character?|من البطل الرئيسي؟/Eren|إيرين",
+    "What are the man-eating giants called?|ماذا يسمى العمالقة آكلو البشر؟/Titans|العمالقة (التايتنز)",
+    "Who is Eren's adoptive sister?|من أخت إيرين بالتبني؟/Mikasa|ميكاسا",
+    "Who is known as humanity's strongest soldier?|من الملقب بأقوى جندي للبشرية؟/Levi|ليفاي",
+    "Who is Eren's clever blond friend?|من صديق إيرين الأشقر الذكي؟/Armin|أرمين",
+    "What is the outermost wall called?|ما اسم السور الخارجي؟/Wall Maria|سور ماريا",
+    "Who is the Armored Titan?|من هو العملاق المدرع؟/Reiner|راينر",
+    "Who is the Colossal Titan at the start?|من العملاق الضخم في البداية؟/Bertholdt|بيرتولت",
+    "Who is the Female Titan?|من هي العملاقة الأنثى؟/Annie|آني",
+    "What false name does Historia use?|ما الاسم المستعار لهيستوريا؟/Krista Lenz|كريستا لينز",
+  ]),
+  ...open("nar", [
+    "What is Naruto's village?|ما قرية ناروتو؟/Hidden Leaf (Konoha)|قرية الورق (كونوها)",
+    "What is Naruto's favourite food?|ما أكلة ناروتو المفضلة؟/Ramen|الرامن",
+    "Which beast is sealed inside Naruto?|ما الوحش المختوم داخل ناروتو؟/Nine-Tails (Kurama)|ذو الذيول التسعة (كوراما)",
+    "Who leads Team 7?|من قائد الفريق السابع؟/Kakashi|كاكاشي",
+    "Who is Sasuke's older brother?|من أخو ساسكي الأكبر؟/Itachi|إيتاتشي",
+    "Who is the girl in Team 7?|من الفتاة في الفريق السابع؟/Sakura|ساكورا",
+    "Who is Naruto's father?|من والد ناروتو؟/Minato|ميناتو",
+    "Who is Rock Lee's teacher?|من معلم روك لي؟/Might Guy|مايت غاي",
+    "What is Gaara's tailed beast called?|ما اسم وحش غارا؟/Shukaku|شوكاكو",
+    "What is the Third Hokage's name?|ما اسم الهوكاجي الثالث؟/Hiruzen Sarutobi|هيروزين ساروتوبي",
+  ]),
+  ...open("fb", [
+    "How many players per team start a match?|كم لاعباً يبدأ المباراة في كل فريق؟/11",
+    "Who won the 2022 World Cup?|من فاز بكأس العالم 2022؟/Argentina|الأرجنتين",
+    "Which country hosted the 2022 World Cup?|أي دولة استضافت مونديال 2022؟/Qatar|قطر",
+    "Which Saudi club did Cristiano Ronaldo join?|لأي نادٍ سعودي انتقل كريستيانو رونالدو؟/Al Nassr|النصر",
+    "Which country has won the most men's World Cups?|أي منتخب رجال فاز بكأس العالم أكثر؟/Brazil|البرازيل",
+    "How many minutes is a match without added time?|كم دقيقة المباراة دون وقت بدل الضائع؟/90",
+    "Where was the first World Cup held?|أين أقيم أول كأس عالم؟/Uruguay|الأوروغواي",
+    "Which club has won the most European Cups?|أي نادٍ فاز بدوري أبطال أوروبا أكثر؟/Real Madrid|ريال مدريد",
+    "Who scored Saudi Arabia's winning goal against Argentina in 2022?|من سجل هدف فوز السعودية على الأرجنتين؟/Salem Al-Dawsari|سالم الدوسري",
+    "Who scored the 2010 World Cup final goal?|من سجل هدف نهائي مونديال 2010؟/Iniesta|إنييستا",
   ]),
 ];
