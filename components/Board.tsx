@@ -4,8 +4,8 @@ import { categories, openQuestions, questions, type Cat, type Lang, type Q } fro
 import { tr } from "@/lib/i18n";
 
 const ALL = [...questions, ...openQuestions];
-const VALUES = [200, 200, 400, 400, 600, 600];
-const fits = (q: Q, value: number) => (value === 200 ? q.level === 0 : value === 400 ? q.level === 1 : q.level >= 2);
+const VALUES = [100, 100, 300, 300, 500, 500];
+const fits = (q: Q, value: number) => (value === 500 ? !!q.tough : !q.tough && (value === 100 ? q.level === 0 : q.level > 0));
 const random = <T,>(list: T[]): T | undefined => list[Math.floor(Math.random() * list.length)];
 const shuffle = <T,>(list: T[]) => {
   const a = [...list];
@@ -27,7 +27,7 @@ type Helper = (typeof HELPERS)[number]["id"];
 
 const COLORS = ["bg-purple-700", "bg-fuchsia-800", "bg-indigo-700", "bg-violet-900"];
 const DEFAULT_NAMES = ["Team 1|الفريق الأول", "Team 2|الفريق الثاني", "Team 3|الفريق الثالث", "Team 4|الفريق الرابع"];
-const LEVEL_NAME: Record<number, string> = { 200: "Easy|سهل", 400: "Medium|متوسط", 600: "Hard|صعب" };
+const LEVEL_NAME: Record<number, string> = { 100: "Easy|سهل", 300: "Medium|متوسط", 500: "Hard|صعب" };
 
 type Team = { name: string; helpers: Helper[]; used: Helper[]; score: number };
 type Cell = { key: string; cat: Cat; value: number; q: Q; done: boolean };

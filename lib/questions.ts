@@ -3,7 +3,7 @@ export type Level = 0 | 1 | 2 | 3;
 export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
-export type Q = { cat: Cat; level: Level; q: string; a: string[] };
+export type Q = { cat: Cat; level: Level; q: string; a: string[]; tough?: boolean }; // tough = the 500 board tier
 
 export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "tvd", name: "The Vampire Diaries|مذكرات مصاص الدماء", icon: "🩸" },
@@ -436,5 +436,110 @@ openQuestions.push(
     "What is Ross's pet monkey called?|ما اسم قرد روس؟/Marcel|مارسيل/Max|ماكس/Hugsy|هاغزي/Clunkers|كلنكرز",
     "What is Phoebe's twin called?|ما اسم توأم فيبي؟/Ursula|أورسولا/Ursa|أورسا/Alice|أليس/Regina|ريجينا",
     "What is the name of Joey's stuffed penguin?|ما اسم دمية البطريق لجوي؟/Hugsy|هاغزي/Marcel|مارسيل/Pingu|بينغو/Waddles|وادلز",
+  ]),
+);
+
+// The hardest questions: the only ones used for 500 points.
+const tough = (cat: Cat, rows: string[]): Q[] =>
+  rows.map(row => { const [q, ...a] = row.split("/"); return { cat, level: 3, q, a, tough: true }; });
+
+questions.push(
+  ...tough("tvd", [
+    "Whose blood did Katherine drink before turning herself?|دم من شربت كاثرين قبل أن تتحول؟/Rose|روز/Trevor|تريفور/Elijah|إلايجا/Klaus|كلاوس",
+    "What is Bonnie's grandmother called?|ما اسم جدة بوني؟/Sheila|شيلا/Emily|إميلي/Lucy|لوسي/Abby|آبي",
+    "Which witch created the Other Side?|من الساحرة التي صنعت الجانب الآخر؟/Qetsiyah|كيتسيا/Esther|إستر/Ayana|أيانا/Emily|إميلي",
+  ]),
+  ...tough("twd", [
+    "What is the name of Morgan's son?|ما اسم ابن مورغان؟/Duane|دوين/Sam|سام/Benjamin|بنجامين/Henry|هنري",
+    "What is Shane's family name?|ما اسم عائلة شين؟/Walsh|والش/Ford|فورد/Horvath|هورفاث/Blake|بليك",
+    "What was the name of Michonne's son who died?|ما اسم ابن ميشون المتوفى؟/Andre|أندريه/Mike|مايك/Terry|تيري/Anthony|أنتوني",
+  ]),
+  ...tough("got", [
+    "Who is Arya's dancing master?|من معلم آريا للمبارزة؟/Syrio Forel|سيريو فوريل/Jaqen H'ghar|جاكن هغار/Thoros|ثوروس/Yoren|يورين",
+    "What is the name of Davos's son who dies at the Blackwater?|ما اسم ابن دافوس الذي مات في بلاك ووتر؟/Matthos|ماثوس/Devan|ديفان/Podrick|بودريك/Olyvar|أوليفار",
+    "What is the name of Theon's ship?|ما اسم سفينة ثيون؟/Sea Bitch/Black Wind/Silence/Iron Victory",
+  ]),
+  ...tough("st", [
+    "What is the name of Dustin's girlfriend from camp?|ما اسم حبيبة داستن من المخيم؟/Suzie|سوزي/Stacey|ستيسي/Tina|تينا/Vickie|فيكي",
+    "What is Will's hideout in the woods called?|ما اسم مخبأ ويل في الغابة؟/Castle Byers|قلعة بايرز/Fort Will|حصن ويل/Mirkwood|ميركوود/Skull Rock|صخرة الجمجمة",
+    "What is the name of Eleven's mother?|ما اسم والدة إلفن؟/Terry Ives|تيري آيفز/Becky Ives|بيكي آيفز/Joyce|جويس/Sue|سو",
+  ]),
+  ...tough("val", [
+    "What is Omen's ultimate called?|ما اسم القدرة النهائية لأومن؟/From the Shadows/Shrouded Step/Paranoia/Dark Cover",
+    "How much does the Spectre cost?|كم سعر السبكتر؟/1600/1500/1850/2050",
+    "How much does the Odin cost?|كم سعر الأودين؟/3200/3000/2900/3400",
+  ]),
+  ...tough("rl", [
+    "What is the ball's maximum speed in Unreal units?|ما أقصى سرعة للكرة بوحدات Unreal؟/6000/4600/5000/7000",
+    "Which team won the first RLCS season?|من فاز بأول موسم من RLCS؟/iBUYPOWER Cosmic/Northern Gaming/FlipSid3 Tactics/Mockit",
+    "In which city is Psyonix based?|في أي مدينة يقع مقر Psyonix؟/San Diego|سان دييغو/Seattle|سياتل/Austin|أوستن/Boston|بوسطن",
+  ]),
+);
+
+openQuestions.push(
+  ...tough("bb", [
+    "What is the name of the high school where Walter teaches?|ما اسم المدرسة التي يدرّس فيها والتر؟/J. P. Wynne/Sandia High/East Valley/La Cueva",
+    "What is Gale's family name?|ما اسم عائلة غيل؟/Boetticher/Schrader/Tyrus/Margolis",
+    "What model is the RV used as a lab?|ما طراز الكرفان المستخدم كمختبر؟/Fleetwood Bounder/Winnebago Chieftain/Ford Econoline/Coachmen Mirada",
+  ]),
+  ...tough("pb", [
+    "What is Michael's inmate number?|ما رقم مايكل في السجن؟/94941/94949/89121/49491",
+    "What is C-Note's real family name?|ما اسم عائلة سي نوت الحقيقي؟/Franklin|فرانكلين/Washington|واشنطن/Jefferson|جيفرسون/Lincoln|لينكولن",
+    "What is Haywire's real family name?|ما اسم عائلة هيواير الحقيقي؟/Patoshik|باتوشيك/Apolskis|أبولسكيس/Abruzzi|أبروزي/Tancredi|تانكريدي",
+  ]),
+  ...tough("sq", [
+    "What is the giant doll's name?|ما اسم الدمية العملاقة؟/Young-hee|يونغ هي/Mi-nyeo|مي نيو/Ji-yeong|جي يونغ/Ga-yeong|غا يونغ",
+    "What is Gi-hun's daughter called?|ما اسم ابنة جي هون؟/Ga-yeong|غا يونغ/Ji-yeong|جي يونغ/Sae-byeok|ساي بيوك/Young-hee|يونغ هي",
+    "What is Sae-byeok's brother called?|ما اسم أخ ساي بيوك؟/Cheol|تشول/Min-su|مين سو/Jun-ho|جون هو/Yong-dae|يونغ داي",
+  ]),
+  ...tough("aot", [
+    "What is the name of the woman in Levi's first squad?|ما اسم الفتاة في فرقة ليفاي الأولى؟/Petra Ral|بيترا رال/Nifa|نيفا/Rico|ريكو/Nanaba|نانابا",
+    "Who was the first holder of the Titans' power?|من أول من امتلك قوة العمالقة؟/Ymir Fritz|يمير فريتز/Karl Fritz|كارل فريتز/Frieda Reiss|فريدا رايس/Eren Kruger|إيرين كروغر",
+    "Which clan did Mikasa's mother come from?|من أي عشيرة تنحدر أم ميكاسا؟/Azumabito|أزومابيتو/Tybur|تايبر/Reiss|رايس/Braun|براون",
+  ]),
+  ...tough("nar", [
+    "What is Kakashi's father called?|ما اسم والد كاكاشي؟/Sakumo|ساكومو/Dan|دان/Fugaku|فوغاكو/Shikaku|شيكاكو",
+    "What is Neji's father called?|ما اسم والد نيجي؟/Hizashi|هيزاشي/Hiashi|هياشي/Inoichi|إينويتشي/Choza|تشوزا",
+    "Who was the First Hokage's wife?|من زوجة الهوكاجي الأول؟/Mito Uzumaki|ميتو أوزوماكي/Kushina|كوشينا/Biwako|بيواكو/Tsunade|تسونادي",
+  ]),
+  ...tough("fb", [
+    "Who scored a hat-trick in the 1966 World Cup final?|من سجل هاتريك في نهائي مونديال 1966؟/Geoff Hurst|جيف هيرست/Bobby Charlton|بوبي تشارلتون/Eusébio|أوزيبيو/Gerd Müller|غيرد مولر",
+    "Who won the first Ballon d'Or in 1956?|من فاز بأول كرة ذهبية عام 1956؟/Stanley Matthews|ستانلي ماثيوز/Di Stéfano|دي ستيفانو/Raymond Kopa|ريمون كوبا/Puskás|بوشكاش",
+    "Who scored Uruguay's winner against Brazil in 1950?|من سجل هدف فوز الأوروغواي على البرازيل 1950؟/Ghiggia|غيغيا/Schiaffino|سكيافينو/Varela|فاريلا/Friaça|فرياسا",
+  ]),
+  ...tough("emo", [
+    "Which movie? 🥊🧼🤫|أي فيلم؟ 🥊🧼🤫/Fight Club|نادي القتال/Rocky|روكي/Snatch|سناتش/Creed|كريد",
+    "Which movie? 🥁🩸🎓|أي فيلم؟ 🥁🩸🎓/Whiplash|ويبلاش/La La Land|لا لا لاند/Drumline|درم لاين/Soul|سول",
+    "Which movie? 🐑🤫🦋|أي فيلم؟ 🐑🤫🦋/The Silence of the Lambs|صمت الحملان/Babe|بيب/Se7en|سفن/Zodiac|زودياك",
+  ]),
+  ...tough("scn", [
+    "A lobby boy and a concierge get caught up in a fight over a painting. Which movie?|موظف استقبال شاب ومديره يتورطان في نزاع على لوحة. أي فيلم؟/The Grand Budapest Hotel|فندق بودابست الكبير/The Shining|البريق/Knives Out|نايفز آوت/The Best Offer|أفضل عرض",
+    "A man locked in a room for 15 years is released and hunts for the reason. Which movie?|رجل حُبس 15 عاماً ثم أُطلق ويبحث عن السبب. أي فيلم؟/Oldboy|أولد بوي/Room|الغرفة/Saw|سو/Buried|المدفون",
+    "Two rival magicians destroy their lives trying to top each other's vanishing act. Which movie?|ساحران متنافسان يدمران حياتهما للتفوق بخدعة الاختفاء. أي فيلم؟/The Prestige|العظمة/The Illusionist|المشعوذ/Now You See Me|الآن تراني/Houdini|هوديني",
+  ]),
+  ...tough("mov", [
+    "Which film was the first to win the Best Picture Oscar?|ما أول فيلم فاز بأوسكار أفضل فيلم؟/Wings|أجنحة/Sunrise|شروق/Metropolis|متروبوليس/Casablanca|كازابلانكا",
+    "In which film does the villain Anton Chigurh appear?|في أي فيلم يظهر الشرير أنطون شيغور؟/No Country for Old Men|لا بلد للعجائز/Sicario|سيكاريو/Fargo|فارغو/Drive|درايف",
+    "Who directed Oldboy (2003)?|من مخرج أولد بوي (2003)؟/Park Chan-wook|بارك تشان ووك/Bong Joon-ho|بونغ جون هو/Kim Jee-woon|كيم جي وون/Na Hong-jin|نا هونغ جين",
+  ]),
+  ...tough("ser", [
+    "What is the flight number in Lost?|ما رقم الرحلة في مسلسل لوست؟/815/108/316/423",
+    "What is the family name of Tony Soprano's therapist?|ما اسم عائلة طبيبة توني سوبرانو النفسية؟/Melfi|ملفي/Moltisanti|مولتيسانتي/De Angelis|دي أنجيليس/Aprile|أبريلي",
+    "What is Elliot's family name in Mr. Robot?|ما اسم عائلة إليوت في مستر روبوت؟/Alderson|ألدرسون/Wellick|ويليك/Price|برايس/Moss|موس",
+  ]),
+  ...tough("hp", [
+    "What is the number of the vault that held the Philosopher's Stone?|ما رقم الخزنة التي كان فيها حجر الفيلسوف؟/713/687/394/731",
+    "What animal is Hermione's Patronus?|ما حيوان باترونوس هيرميون؟/Otter|ثعلب الماء/Hare|أرنب/Doe|ظبية/Cat|قطة",
+    "What is Dumbledore's first middle name?|ما الاسم الأوسط الأول لدمبلدور؟/Percival|بيرسيفال/Brian|براين/Wulfric|وولفريك/Aberforth|أبرفورث",
+  ]),
+  ...tough("mh", [
+    "What is the Professor's real first name?|ما الاسم الحقيقي للبروفيسور؟/Sergio|سيرجيو/Andrés|أندريس/Aníbal|أنيبال/Martín|مارتن",
+    "What is Tokyo's real first name?|ما الاسم الحقيقي لطوكيو؟/Silene|سيلين/Ágata|أغاتا/Mónica|مونيكا/Raquel|راكيل",
+    "What is Berlin's real first name?|ما الاسم الحقيقي لبرلين؟/Andrés|أندريس/Sergio|سيرجيو/Agustín|أغوستين/Daniel|دانيال",
+  ]),
+  ...tough("fr", [
+    "What is Joey's character called in Days of Our Lives?|ما اسم شخصية جوي في المسلسل الطبي؟/Dr. Drake Ramoray|د. دريك رامزي/Dr. Stryker|د. سترايكر/Dr. Burke|د. بيرك/Dr. Green|د. غرين",
+    "What is Chandler's middle name?|ما الاسم الأوسط لتشاندلر؟/Muriel|مورييل/Eustace|يوستاس/Francis|فرانسيس/Marion|ماريون",
+    "What is the name of Ross's second wife?|ما اسم زوجة روس الثانية؟/Emily|إميلي/Carol|كارول/Charlie|تشارلي/Elizabeth|إليزابيث",
   ]),
 );
