@@ -241,3 +241,109 @@ export const openQuestions: Q[] = [
     "Who scored the 2010 World Cup final goal?|من سجل هدف نهائي مونديال 2010؟/Iniesta|إنييستا/Xavi|تشافي/David Villa|ديفيد فيا/Torres|توريس",
   ]),
 ];
+
+// Extra questions: "question/answer/wrong choices...". Order: 2 easy, 2 medium, 2 hard.
+const extra = (cat: Cat, rows: string[]): Q[] =>
+  rows.map((row, i) => { const [q, ...a] = row.split("/"); return { cat, level: Math.floor(i / 2) as Level, q, a }; });
+
+questions.push(
+  ...extra("tvd", [
+    "Who is Elena's brother?|من أخو إيلينا؟/Jeremy|جيريمي/Matt|مات/Tyler|تايلر/Damon|ديمون",
+    "What blood does Stefan drink at the start?|أي دم يشرب ستيفان في البداية؟/Animal blood|دم الحيوانات/Human blood|دم البشر/Werewolf blood|دم المستذئبين/Witch blood|دم الساحرات",
+    "Who is Elena's aunt?|من خالة إيلينا؟/Jenna|جينا/Liz|ليز/Carol|كارول/Meredith|ميريديث",
+    "What is the job of Caroline's mother?|ما وظيفة أم كارولين؟/Sheriff|الشريف/Mayor|العمدة/Doctor|طبيبة/Teacher|معلمة",
+    "Who is the Original sister of Klaus?|من أخت كلاوس الأصلية؟/Rebekah|ريبيكا/Esther|إستر/Hayley|هايلي/Freya Bennett|فريا بينيت",
+    "Which stone is linked to the Sun and Moon curse?|ما الحجر المرتبط بلعنة الشمس والقمر؟/Moonstone|حجر القمر/Lapis lazuli|اللازورد/Ruby|الياقوت/Emerald|الزمرد",
+  ]),
+  ...extra("twd", [
+    "What is Rick's wife called?|ما اسم زوجة ريك؟/Lori|لوري/Carol|كارول/Andrea|أندريا/Maggie|ماغي",
+    "Which body part must you destroy to stop a walker?|أي جزء يجب تدميره لإيقاف السائر؟/The head|الرأس/The heart|القلب/The legs|الأرجل/The back|الظهر",
+    "What is Rick's daughter called?|ما اسم ابنة ريك؟/Judith|جوديث/Sophia|صوفيا/Beth|بيث/Enid|إنيد",
+    "What is Carol's daughter called?|ما اسم ابنة كارول؟/Sophia|صوفيا/Lizzie|ليزي/Judith|جوديث/Mika|ميكا",
+    "Who leads Alexandria when Rick's group arrives?|من يقود الإسكندرية عند وصول جماعة ريك؟/Deanna|ديانا/Gregory|غريغوري/Jessie|جيسي/Natania|ناتانيا",
+    "Who leads the Whisperers?|من تقود الهامسين؟/Alpha|ألفا/Beta|بيتا/Lydia|ليديا/Jadis|جاديس",
+  ]),
+  ...extra("got", [
+    "What is the order that guards the Wall?|ما الجماعة التي تحرس الجدار؟/Night's Watch|حرس الليل/Kingsguard|الحرس الملكي/Unsullied|المطهرون/Golden Company|الرفقة الذهبية",
+    "What is the Starks' castle?|ما قلعة آل ستارك؟/Winterfell|وينترفل/Casterly Rock|كاسترلي روك/Dragonstone|دراغونستون/The Eyrie|العش",
+    "Who is Jaime's twin?|من توأم جايمي؟/Cersei|سيرسي/Myrcella|ميرسيلا/Margaery|مارجري/Lysa|لايسا",
+    "Who is Daenerys's husband in season 1?|من زوج دينيريس في الموسم الأول؟/Khal Drogo|كال دروغو/Jorah|جوراه/Daario|داريو/Viserys|فيسيرس",
+    "What is the Hound's real name?|ما الاسم الحقيقي لكلب الصيد؟/Sandor Clegane|ساندور كليغان/Gregor Clegane|غريغور كليغان/Ilyn Payne|إيلين باين/Meryn Trant|ميرين ترانت",
+    "Who kills Tywin Lannister?|من يقتل تايوين لانستر؟/Tyrion|تيريون/Jaime|جايمي/Arya|آريا/Oberyn|أوبرين",
+  ]),
+  ...extra("st", [
+    "Who is Mike's older sister?|من أخت مايك الكبرى؟/Nancy|نانسي/Robin|روبن/Max|ماكس/Barb|بارب",
+    "What happens to Eleven when she uses her powers?|ماذا يحدث لإلفن عند استخدام قواها؟/Her nose bleeds|ينزف أنفها/She turns pale blue|يصير لونها أزرق/She falls asleep|تنام فوراً/Her hair turns white|يبيض شعرها",
+    "Who is Will's older brother?|من أخو ويل الأكبر؟/Jonathan|جوناثان/Steve|ستيف/Billy|بيلي/Eddie|إيدي",
+    "Who works with Robin at Scoops Ahoy?|من يعمل مع روبن في محل الآيس كريم؟/Steve|ستيف/Jonathan|جوناثان/Lucas|لوكاس/Keith|كيث",
+    "What was the name of Hopper's daughter who died?|ما اسم ابنة هوبر المتوفاة؟/Sara|سارة/Jane|جين/Terry|تيري/Holly|هولي",
+    "Who is Max's stepbrother?|من الأخ غير الشقيق لماكس؟/Billy|بيلي/Troy|تروي/Jason|جيسون/Tommy|تومي",
+  ]),
+  ...extra("val", [
+    "Which side plants the Spike?|أي فريق يزرع السبايك؟/Attackers|المهاجمون/Defenders|المدافعون/Both|الفريقان/Neither|ولا واحد",
+    "How many teams play in a standard match?|كم فريقاً في المباراة العادية؟/2/3/4/5",
+    "What is Omen's role?|ما دور أومن؟/Controller|مسيطر/Duelist|مبارز/Sentinel|حارس/Initiator|مبادر",
+    "What is Cypher's role?|ما دور سايفر؟/Sentinel|حارس/Duelist|مبارز/Controller|مسيطر/Initiator|مبادر",
+    "What is Reyna's ultimate called?|ما اسم القدرة النهائية لرينا؟/Empress/Devour/Dismiss/Overdrive",
+    "What is Sova's ultimate called?|ما اسم القدرة النهائية لسوفا؟/Hunter's Fury/Recon Bolt/Shock Bolt/Rolling Thunder",
+  ]),
+  ...extra("rl", [
+    "What are the two standard team colours?|ما لونا الفريقين الأساسيين؟/Blue and orange|أزرق وبرتقالي/Red and green|أحمر وأخضر/Black and white|أسود وأبيض/Yellow and purple|أصفر وبنفسجي",
+    "How many balls are used in a standard match?|كم كرة في المباراة العادية؟/1/2/3/4",
+    "What happens if the score is tied when time ends?|ماذا يحدث عند التعادل بانتهاء الوقت؟/Overtime|وقت إضافي/Penalties|ركلات ترجيح/A draw|تنتهي تعادلاً/A rematch|تعاد المباراة",
+    "What is the main Rocket League esports series?|ما البطولة الرئيسية للعبة؟/RLCS/VCT/LEC/CDL",
+    "What is the highest competitive rank?|ما أعلى رتبة تنافسية؟/Supersonic Legend/Grand Champion/Champion/Diamond",
+    "What speed must you reach to demolish an opponent?|ما السرعة المطلوبة لتفجير الخصم؟/Supersonic|السرعة فوق الصوتية/Any speed|أي سرعة/Half speed|نصف السرعة/Standing still|وأنت واقف",
+  ]),
+);
+
+openQuestions.push(
+  ...extra("bb", [
+    "What is Walter's son called?|ما اسم ابن والتر؟/Walt Jr.|والت جونيور/Brock|بروك/Jake|جيك/Tomas|توماس",
+    "What is Walter's family name?|ما اسم عائلة والتر؟/White|وايت/Black|بلاك/Pinkman|بينكمان/Schrader|شريدر",
+    "What is Mike's family name?|ما اسم عائلة مايك؟/Ehrmantraut|إيرمانتراوت/Goodman|جودمان/Fring|فرينغ/Salamanca|سالامانكا",
+    "What company did Walter co-found and leave?|ما الشركة التي شارك والتر بتأسيسها وتركها؟/Gray Matter|غراي ماتر/Madrigal|مادريغال/Vamonos Pest|فامونوس/Beneke|بينيكي",
+    "What does Hector use to communicate?|ماذا يستخدم هيكتور للتواصل؟/A bell|جرس/A whistle|صافرة/A phone|هاتف/A flag|علم",
+    "Who is Skyler's sister?|من أخت سكايلر؟/Marie|ماري/Jane|جين/Lydia|ليديا/Andrea|أندريا",
+  ]),
+  ...extra("pb", [
+    "What sentence is Lincoln given?|ما الحكم الصادر على لينكولن؟/Death|الإعدام/10 years|10 سنوات/A fine|غرامة/Exile|النفي",
+    "Who plays Lincoln Burrows?|من يمثل دور لينكولن؟/Dominic Purcell/Wentworth Miller/Robert Knepper/Amaury Nolasco",
+    "Who is the warden of Fox River?|من مدير سجن فوكس ريفر؟/Henry Pope|هنري بوب/Brad Bellick|براد بيليك/Roy Geary|روي غيري/Paul Kellerman|بول كيليرمان",
+    "Which FBI agent hunts the escapees?|من عميل الـFBI الذي يطارد الهاربين؟/Mahone|ماهون/Kellerman|كيليرمان/Self|سيلف/Wheeler|ويلر",
+    "Which monument does Michael build a model of for the warden?|أي معلم يبني مايكل مجسماً له للمدير؟/Taj Mahal|تاج محل/Eiffel Tower|برج إيفل/Big Ben|بيغ بن/Pyramids|الأهرامات",
+    "Who is the captain of the guards in season 1?|من رئيس الحراس في الموسم الأول؟/Bellick|بيليك/Geary|غيري/Pope|بوب/Stolte|ستولتي",
+  ]),
+  ...extra("sq", [
+    "What colour are the players' tracksuits?|ما لون ملابس اللاعبين؟/Green|أخضر/Pink|وردي/Black|أسود/Yellow|أصفر",
+    "How many shapes are on the invitation card?|كم شكلاً على بطاقة الدعوة؟/3/2/4/5",
+    "Who is Gi-hun's childhood friend in the games?|من صديق طفولة جي هون في اللعبة؟/Sang-woo|سانغ وو/Ali|علي/Deok-su|ديوك سو/Jun-ho|جون هو",
+    "What game does the recruiter play in the subway?|ما اللعبة التي يلعبها المجنِّد في المترو؟/Ddakji|دكجي/Marbles|الكرات الزجاجية/Chess|الشطرنج/Cards|الورق",
+    "What is the gangster player's name?|ما اسم اللاعب رجل العصابات؟/Deok-su|ديوك سو/Sang-woo|سانغ وو/Il-nam|إيل نام/In-ho|إن هو",
+    "What is the old man's name?|ما اسم الرجل العجوز؟/Oh Il-nam|أوه إيل نام/Jang Deok-su|جانغ ديوك سو/Hwang In-ho|هوانغ إن هو/Cho Sang-woo|تشو سانغ وو",
+  ]),
+  ...extra("aot", [
+    "What gear do soldiers use to swing through the air?|ما الجهاز الذي يطير به الجنود؟/ODM gear|جهاز المناورة/Jetpack|حقيبة نفاثة/Glider|طائرة شراعية/Wings|أجنحة",
+    "What is a Titan's weak spot?|ما نقطة ضعف العملاق؟/The nape|مؤخرة العنق/The heart|القلب/The eyes|العيون/The feet|القدمين",
+    "Who commands the Survey Corps for most of the story?|من قائد فيلق الاستطلاع في أغلب القصة؟/Erwin|إيروين/Pixis|بيكسيس/Zackly|زاكلي/Shadis|شاديس",
+    "What is Eren's home district?|ما منطقة إيرين؟/Shiganshina|شيغانشينا/Trost|تروست/Stohess|ستوهيس/Orvud|أورفود",
+    "What is Levi's family name?|ما اسم عائلة ليفاي؟/Ackerman|أكرمان/Yeager|ييغر/Smith|سميث/Reiss|رايس",
+    "Which nation lies across the sea?|ما الدولة التي خلف البحر؟/Marley|مارلي/Eldia|إلديا/Hizuru|هيزورو/Paradis|باراديس",
+  ]),
+  ...extra("nar", [
+    "What is Naruto's signature sphere technique?|ما تقنية ناروتو الكروية الشهيرة؟/Rasengan|راسينغان/Chidori|تشيدوري/Amaterasu|أماتيراسو/Byakugan|بياكوغان",
+    "What is Sasuke's clan?|ما عشيرة ساسكي؟/Uchiha|أوتشيها/Hyuga|هيوغا/Nara|نارا/Senju|سينجو",
+    "What is Hinata's clan?|ما عشيرة هيناتا؟/Hyuga|هيوغا/Uchiha|أوتشيها/Yamanaka|ياماناكا/Aburame|أبورامي",
+    "What special eye does Kakashi have?|ما العين الخاصة عند كاكاشي؟/Sharingan|الشارينغان/Byakugan|البياكوغان/Rinnegan|الرينيغان/Tenseigan|التينسيغان",
+    "Who is Itachi's partner in Akatsuki?|من شريك إيتاتشي في الأكاتسكي؟/Kisame|كيسامي/Deidara|ديدارا/Sasori|ساسوري/Kakuzu|كاكوزو",
+    "What is Naruto's mother called?|ما اسم أم ناروتو؟/Kushina|كوشينا/Mikoto|ميكوتو/Tsunade|تسونادي/Rin|رين",
+  ]),
+  ...extra("fb", [
+    "Which card sends a player off?|أي بطاقة تطرد اللاعب؟/Red|الحمراء/Yellow|الصفراء/Blue|الزرقاء/Green|الخضراء",
+    "Which player may use their hands inside the box?|من يحق له استخدام يديه داخل المنطقة؟/Goalkeeper|حارس المرمى/Captain|القائد/Defender|المدافع/Striker|المهاجم",
+    "Which US club did Messi join in 2023?|لأي نادٍ أمريكي انتقل ميسي في 2023؟/Inter Miami|إنتر ميامي/LA Galaxy|لوس أنجلوس غالاكسي/New York City|نيويورك سيتي/Orlando City|أورلاندو سيتي",
+    "Which Saudi club is nicknamed Al Zaeem?|أي نادٍ سعودي يلقب بالزعيم؟/Al Hilal|الهلال/Al Nassr|النصر/Al Ittihad|الاتحاد/Al Ahli|الأهلي",
+    "Who won the first Premier League title (1992-93)?|من فاز بأول لقب للبريميرليغ (1992-93)؟/Manchester United|مانشستر يونايتد/Arsenal|أرسنال/Liverpool|ليفربول/Blackburn|بلاكبيرن",
+    "Who scored the 2014 World Cup final goal?|من سجل هدف نهائي مونديال 2014؟/Götze|غوتزه/Müller|مولر/Klose|كلوزه/Kroos|كروس",
+  ]),
+);
