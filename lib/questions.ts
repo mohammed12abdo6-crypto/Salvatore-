@@ -1,6 +1,6 @@
 export type Lang = "en" | "ar";
 export type Level = 0 | 1 | 2 | 3;
-export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb";
+export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
 export type Q = { cat: Cat; level: Level; q: string; a: string[] };
@@ -18,6 +18,13 @@ export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "aot", name: "Attack on Titan|هجوم العمالقة", icon: "⚔️" },
   { id: "nar", name: "Naruto|ناروتو", icon: "🍥" },
   { id: "fb", name: "Football|كرة القدم", icon: "⚽" },
+  { id: "emo", name: "Emoji posters|بوسترات إيموجي", icon: "🖼️" },
+  { id: "scn", name: "Guess the scene|خمّن المشهد", icon: "🎬" },
+  { id: "mov", name: "Movies|أفلام", icon: "🍿" },
+  { id: "ser", name: "Series|مسلسلات", icon: "📺" },
+  { id: "hp", name: "Harry Potter|هاري بوتر", icon: "🪄" },
+  { id: "mh", name: "Money Heist|لا كاسا دي بابيل", icon: "🎭" },
+  { id: "fr", name: "Friends|فريندز", icon: "☕" },
 ];
 
 const make = (cat: Cat, rows: [Level, string, ...string[]][]): Q[] =>
@@ -345,5 +352,89 @@ openQuestions.push(
     "Which Saudi club is nicknamed Al Zaeem?|أي نادٍ سعودي يلقب بالزعيم؟/Al Hilal|الهلال/Al Nassr|النصر/Al Ittihad|الاتحاد/Al Ahli|الأهلي",
     "Who won the first Premier League title (1992-93)?|من فاز بأول لقب للبريميرليغ (1992-93)؟/Manchester United|مانشستر يونايتد/Arsenal|أرسنال/Liverpool|ليفربول/Blackburn|بلاكبيرن",
     "Who scored the 2014 World Cup final goal?|من سجل هدف نهائي مونديال 2014؟/Götze|غوتزه/Müller|مولر/Klose|كلوزه/Kroos|كروس",
+  ]),
+);
+
+// Board categories with 9 questions each. Order: 3 easy, 3 medium, 3 hard.
+const nine = (cat: Cat, rows: string[]): Q[] =>
+  rows.map((row, i) => { const [q, ...a] = row.split("/"); return { cat, level: Math.floor(i / 3) as Level, q, a }; });
+
+openQuestions.push(
+  ...nine("emo", [
+    "Which movie or series is this? 🦁👑|أي فيلم أو مسلسل هذا؟ 🦁👑/The Lion King|الأسد الملك/Madagascar|مدغشقر/The Jungle Book|كتاب الأدغال/Zootopia|زوتوبيا",
+    "Which movie or series is this? 🚢🧊💔|أي فيلم أو مسلسل هذا؟ 🚢🧊💔/Titanic|تايتانيك/Poseidon|بوسيدون/Cast Away|كاست أواي/Jaws|الفك المفترس",
+    "Which movie or series is this? 🕷️👦🏙️|أي فيلم أو مسلسل هذا؟ 🕷️👦🏙️/Spider-Man|سبايدرمان/Ant-Man|أنت مان/Batman|باتمان/Venom|فينوم",
+    "Which movie or series is this? 🐠🔍🌊|أي فيلم أو مسلسل هذا؟ 🐠🔍🌊/Finding Nemo|البحث عن نيمو/Shark Tale|حكاية سمكة/Luca|لوكا/Moana|موانا",
+    "Which movie or series is this? 🏠🎈👴|أي فيلم أو مسلسل هذا؟ 🏠🎈👴/Up|فوق/Coco|كوكو/Soul|سول/Home Alone|وحدي في المنزل",
+    "Which movie or series is this? 🧪🧔💰|أي فيلم أو مسلسل هذا؟ 🧪🧔💰/Breaking Bad|بريكنق باد/Ozark|أوزارك/Narcos|ناركوس/Dexter|ديكستر",
+    "Which movie or series is this? 💊🐇🕶️|أي فيلم أو مسلسل هذا؟ 💊🐇🕶️/The Matrix|ماتريكس/Inception|إنسبشن/Blade Runner|بليد رنر/Tron|ترون",
+    "Which movie or series is this? 🌀💤🏙️|أي فيلم أو مسلسل هذا؟ 🌀💤🏙️/Inception|إنسبشن/Interstellar|إنترستيلر/Doctor Strange|دكتور سترينج/Tenet|تينيت",
+    "Which movie or series is this? 🃏🦇🏙️|أي فيلم أو مسلسل هذا؟ 🃏🦇🏙️/The Dark Knight|فارس الظلام/Joker|الجوكر/The Batman|ذا باتمان/Suicide Squad|الفرقة الانتحارية",
+  ]),
+  ...nine("scn", [
+    "A boy left alone at Christmas sets traps for two burglars. Which movie?|ولد بقي وحده في العيد فينصب الفخاخ للّصوص. أي فيلم؟/Home Alone|وحدي في المنزل/Matilda|ماتيلدا/Jumanji|جومانجي/Elf|إلف",
+    "Toys come to life when their owner leaves the room. Which movie?|ألعاب تدب فيها الحياة عند خروج صاحبها. أي فيلم؟/Toy Story|حكاية لعبة/The Lego Movie|فيلم ليغو/Shrek|شريك/Cars|سيارات",
+    "Scientists bring dinosaurs back for a theme park. Which movie?|علماء يعيدون الديناصورات لمدينة ترفيهية. أي فيلم؟/Jurassic Park|الحديقة الجوراسية/King Kong|كينغ كونغ/Godzilla|غودزيلا/Avatar|أفاتار",
+    "A rat secretly cooks in a Paris restaurant by pulling a young man's hair. Which movie?|فأر يطبخ سراً في مطعم بباريس عبر شد شعر شاب. أي فيلم؟/Ratatouille|راتاتوي/Stuart Little|ستيوارت ليتل/Chef|الشيف/Flushed Away|فلشد أواي",
+    "Robbers in red jumpsuits take over the Royal Mint of Spain. Which series?|لصوص ببدلات حمراء يسيطرون على دار سك العملة الإسبانية. أي مسلسل؟/Money Heist|لا كاسا دي بابيل/Lupin|لوبين/Elite|إليت/Prison Break|بريزون بريك",
+    "A man wakes from a coma in a hospital and finds the dead walking. Which series?|رجل يصحو من غيبوبة فيجد الموتى يمشون. أي مسلسل؟/The Walking Dead|الموتى السائرون/The Last of Us|ذا لاست أوف أس/Kingdom|المملكة/Black Summer|بلاك سمر",
+    "A stranded astronaut grows potatoes to survive. Which movie?|رائد فضاء عالق يزرع البطاطس لينجو. أي فيلم؟/The Martian|المريخي/Gravity|جاذبية/Interstellar|إنترستيلر/Moon|القمر",
+    "A man with short memory loss uses tattoos and photos to hunt a killer. Which movie?|رجل فاقد للذاكرة القصيرة يستخدم الوشم والصور ليطارد قاتلاً. أي فيلم؟/Memento|ميمنتو/Se7en|سفن/Shutter Island|جزيرة شاتر/Gone Girl|الفتاة المفقودة",
+    "A man's whole life is secretly a TV show. Which movie?|رجل حياته كلها برنامج تلفزيوني دون علمه. أي فيلم؟/The Truman Show|ذا ترومان شو/Yes Man|يس مان/Click|كليك/Big Fish|السمكة الكبيرة",
+  ]),
+  ...nine("mov", [
+    "Who directed Titanic?|من مخرج تايتانيك؟/James Cameron|جيمس كاميرون/Steven Spielberg|ستيفن سبيلبرغ/Christopher Nolan|كريستوفر نولان/Ridley Scott|ريدلي سكوت",
+    "What is the snowman in Frozen called?|ما اسم رجل الثلج في فروزن؟/Olaf|أولاف/Sven|سفين/Kristoff|كريستوف/Hans|هانس",
+    "Which actor plays Iron Man in the Marvel films?|من يمثل آيرون مان؟/Robert Downey Jr.|روبرت داوني جونيور/Chris Evans|كريس إيفانز/Chris Hemsworth|كريس هيمسورث/Mark Ruffalo|مارك رافالو",
+    "Who directed Inception?|من مخرج إنسبشن؟/Christopher Nolan|كريستوفر نولان/James Cameron|جيمس كاميرون/Denis Villeneuve|دينيس فيلنوف/David Fincher|ديفيد فينشر",
+    "What is the fictional African nation in Black Panther?|ما الدولة الخيالية في بلاك بانثر؟/Wakanda|واكاندا/Zamunda|زاموندا/Genovia|جينوفيا/Sokovia|سوكوفيا",
+    "Who plays Jack Sparrow?|من يمثل جاك سبارو؟/Johnny Depp|جوني ديب/Orlando Bloom|أورلاندو بلوم/Brad Pitt|براد بيت/Tom Cruise|توم كروز",
+    "Which film won the Best Picture Oscar for 2019?|أي فيلم فاز بأوسكار أفضل فيلم لعام 2019؟/Parasite|طفيلي/Joker|الجوكر/1917/The Irishman|الأيرلندي",
+    "In which year was the first Toy Story released?|في أي عام صدر أول فيلم حكاية لعبة؟/1995/1993/1998/2000",
+    "Who composed the music for Interstellar?|من ألّف موسيقى إنترستيلر؟/Hans Zimmer|هانس زيمر/John Williams|جون ويليامز/Howard Shore|هوارد شور/Ennio Morricone|إنيو موريكوني",
+  ]),
+  ...nine("ser", [
+    "Which family lives in Springfield in a famous cartoon?|ما العائلة التي تعيش في سبرينغفيلد؟/The Simpsons|عائلة سيمبسون/The Griffins|عائلة غريفين/The Smiths|عائلة سميث/The Flintstones|عائلة فلنستون",
+    "What is the name of the detective who lives at 221B Baker Street?|من المحقق الساكن في 221B شارع بيكر؟/Sherlock Holmes|شيرلوك هولمز/Poirot|بوارو/Columbo|كولومبو/Monk|مونك",
+    "Which series follows the Shelby gang?|أي مسلسل يتابع عصابة شيلبي؟/Peaky Blinders|بيكي بلايندرز/Boardwalk Empire|بوردووك إمباير/Vikings|فايكنغز/Ozark|أوزارك",
+    "What is Dexter's day job?|ما وظيفة ديكستر النهارية؟/Blood spatter analyst|محلل بقع الدم/Surgeon|جراح/Lawyer|محام/Teacher|معلم",
+    "Which series features Homelander?|في أي مسلسل يظهر هوملاندر؟/The Boys|ذا بويز/Invincible|إنفنسبل/Titans|تايتنز/Peacemaker|بيس ميكر",
+    "What is the paper company in The Office (US)?|ما شركة الورق في مسلسل ذا أوفيس؟/Dunder Mifflin|دندر ميفلن/Wernham Hogg|ورنهام هوغ/Sabre|سيبر/Initech|إينيتك",
+    "Who plays Thomas Shelby?|من يمثل تومي شيلبي؟/Cillian Murphy|كيليان مورفي/Tom Hardy|توم هاردي/Paul Anderson|بول أندرسون/Joe Cole|جو كول",
+    "In which country is the series Dark set?|في أي دولة تدور أحداث مسلسل Dark؟/Germany|ألمانيا/Sweden|السويد/Austria|النمسا/Denmark|الدنمارك",
+    "How many seasons does Breaking Bad have?|كم موسماً لمسلسل بريكنق باد؟/5/4/6/7",
+  ]),
+  ...nine("hp", [
+    "What is Harry's school called?|ما اسم مدرسة هاري؟/Hogwarts|هوغوورتس/Durmstrang|دورمسترانغ/Beauxbatons|بوباتون/Ilvermorny|إلفرمورني",
+    "What shape is Harry's scar?|ما شكل ندبة هاري؟/Lightning bolt|صاعقة/Star|نجمة/Moon|هلال/Circle|دائرة",
+    "What sport is played on broomsticks?|ما الرياضة التي تُلعب على المكانس؟/Quidditch|الكويدتش/Polo|البولو/Gobstones|غوبستونز/Hockey|الهوكي",
+    "Which house is Harry in?|في أي منزل هاري؟/Gryffindor|غريفندور/Slytherin|سليذرين/Ravenclaw|رافنكلو/Hufflepuff|هافلباف",
+    "What is Harry's owl called?|ما اسم بومة هاري؟/Hedwig|هيدويغ/Errol|إيرول/Crookshanks|كروكشانكس/Scabbers|سكابرز",
+    "Who is the headmaster in the first film?|من مدير المدرسة في الفيلم الأول؟/Dumbledore|دمبلدور/Snape|سنيب/McGonagall|ماكغوناغل/Hagrid|هاغريد",
+    "Who is the Half-Blood Prince?|من هو الأمير الهجين؟/Snape|سنيب/Voldemort|فولدمورت/Draco|دراكو/Slughorn|سلغهورن",
+    "What is Voldemort's birth name?|ما الاسم الأصلي لفولدمورت؟/Tom Riddle|توم ريدل/Gellert Grindelwald|غريندلوالد/Lucius Malfoy|لوسيوس مالفوي/Barty Crouch|بارتي كراوتش",
+    "What platform does the Hogwarts train leave from?|من أي رصيف يغادر قطار هوغوورتس؟/9¾/7½/10¼/8¾",
+  ]),
+  ...nine("mh", [
+    "What is the mastermind called?|ما لقب العقل المدبر؟/The Professor|البروفيسور/The Doctor|الدكتور/The Boss|الزعيم/The Teacher|المعلم",
+    "What do the robbers use as code names?|ما الذي يستخدمه اللصوص كأسماء مستعارة؟/City names|أسماء مدن/Colours|ألوان/Animals|حيوانات/Numbers|أرقام",
+    "Which painter's face is on their masks?|وجه أي رسام على أقنعتهم؟/Dalí|دالي/Picasso|بيكاسو/Van Gogh|فان جوخ/Goya|غويا",
+    "Who narrates the story?|من تروي القصة؟/Tokyo|طوكيو/Nairobi|نيروبي/Lisbon|لشبونة/Stockholm|ستوكهولم",
+    "Which robber is the Professor's brother?|من من اللصوص أخو البروفيسور؟/Berlin|برلين/Denver|دنفر/Moscow|موسكو/Helsinki|هلسنكي",
+    "Who is Denver's father?|من والد دنفر؟/Moscow|موسكو/Oslo|أوسلو/Berlin|برلين/Bogotá|بوغوتا",
+    "Which inspector leads the first negotiation?|من المحققة التي تقود التفاوض أولاً؟/Raquel Murillo|راكيل موريلو/Alicia Sierra|أليسيا سييرا/Mónica Gaztambide|مونيكا/Ariadna|أريادنا",
+    "What is the second heist target?|ما هدف السرقة الثانية؟/Bank of Spain|بنك إسبانيا/Royal Palace|القصر الملكي/Prado Museum|متحف البرادو/Madrid Airport|مطار مدريد",
+    "What is Nairobi's specialty?|ما تخصص نيروبي؟/Forgery|التزوير/Hacking|الاختراق/Digging|الحفر/Weapons|السلاح",
+  ]),
+  ...nine("fr", [
+    "How many main friends are there?|كم عدد الأصدقاء الرئيسيين؟/6/4/5/7",
+    "What is the coffee shop called?|ما اسم المقهى؟/Central Perk|سنترال بيرك/Monk's|مونكس/MacLaren's|ماكلارينز/Luke's|لوكس",
+    "In which city do they live?|في أي مدينة يعيشون؟/New York|نيويورك/Chicago|شيكاغو/Boston|بوسطن/Los Angeles|لوس أنجلوس",
+    "What is Ross's job?|ما وظيفة روس؟/Palaeontologist|عالم أحافير/Actor|ممثل/Chef|طباخ/Accountant|محاسب",
+    "Which friend is an actor?|من منهم ممثل؟/Joey|جوي/Chandler|تشاندلر/Ross|روس/Monica|مونيكا",
+    "Who is Ross's sister?|من أخت روس؟/Monica|مونيكا/Rachel|رايتشل/Phoebe|فيبي/Janice|جانيس",
+    "What is Ross's pet monkey called?|ما اسم قرد روس؟/Marcel|مارسيل/Max|ماكس/Hugsy|هاغزي/Clunkers|كلنكرز",
+    "What is Phoebe's twin called?|ما اسم توأم فيبي؟/Ursula|أورسولا/Ursa|أورسا/Alice|أليس/Regina|ريجينا",
+    "What is the name of Joey's stuffed penguin?|ما اسم دمية البطريق لجوي؟/Hugsy|هاغزي/Marcel|مارسيل/Pingu|بينغو/Waddles|وادلز",
   ]),
 );
