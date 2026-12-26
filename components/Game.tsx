@@ -68,8 +68,8 @@ export default function Game() {
   };
 
   // Guess mode has few clues per level, so it includes every level up to the chosen one.
-  const pool = (mode === "classic" ? questions : characters).filter(
-    q => (cat === "all" || q.cat === cat) && (mode === "classic" ? q.level === level : q.level <= level));
+  const pool = (mode === "classic" ? [...questions, ...openQuestions] : characters).filter(
+    q => (cat === "all" || q.cat === cat) && (mode === "classic" ? (level === 2 ? q.level >= 2 : q.level === level) : q.level <= level));
 
   const start = () => {
     if (!pool.length) return;
@@ -124,7 +124,7 @@ export default function Game() {
             <h2 className="mb-2 text-sm text-zinc-400">{t(ui.category)}</h2>
             <div className="grid grid-cols-2 gap-2">
               <button aria-pressed={cat === "all"} onClick={() => setCat("all")} className={`col-span-2 ${chip(cat === "all")}`}>✨ {t(ui.all)}</button>
-              {categories.filter(c => !openQuestions.some(o => o.cat === c.id)).map(c => (
+              {categories.map(c => (
                 <button key={c.id} aria-pressed={cat === c.id} onClick={() => setCat(c.id)} className={chip(cat === c.id)}>{c.icon} {t(c.name)}</button>
               ))}
             </div>
