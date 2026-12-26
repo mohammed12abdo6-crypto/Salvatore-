@@ -1,6 +1,6 @@
 export type Lang = "en" | "ar";
 export type Level = 0 | 1 | 2 | 3;
-export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci" | "mar" | "dis" | "op" | "dn" | "db" | "mc" | "gta" | "off" | "boy" | "peak" | "ucl";
+export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci" | "mar" | "dis" | "op" | "dn" | "db" | "mc" | "gta" | "off" | "boy" | "peak" | "ucl" | "parks" | "ted" | "lucy" | "honey" | "bbt" | "himym" | "snl" | "norton" | "house" | "sher" | "luther" | "hann" | "lod" | "broad" | "ment" | "pitt" | "omitb" | "atla" | "rm" | "earth" | "sfu" | "hitch";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
 export type Q = { cat: Cat; level: Level; q: string; a: string[]; tough?: boolean }; // tough = the 500 board tier
@@ -39,6 +39,28 @@ export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "boy", name: "The Boys|ذا بويز", icon: "💥" },
   { id: "peak", name: "Peaky Blinders|بيكي بلايندرز", icon: "🧢" },
   { id: "ucl", name: "Champions League|دوري الأبطال", icon: "🏆" },
+  { id: "parks", name: "Parks and Recreation", icon: "🌳" },
+  { id: "ted", name: "Ted Lasso", icon: "⚽" },
+  { id: "lucy", name: "I Love Lucy", icon: "💃" },
+  { id: "honey", name: "The Honeymooners", icon: "🚌" },
+  { id: "bbt", name: "The Big Bang Theory", icon: "⚛️" },
+  { id: "himym", name: "How I Met Your Mother", icon: "☂️" },
+  { id: "snl", name: "Saturday Night Live", icon: "🎤" },
+  { id: "norton", name: "The Graham Norton Show", icon: "🛋️" },
+  { id: "house", name: "House", icon: "🩺" },
+  { id: "sher", name: "Sherlock", icon: "🔍" },
+  { id: "luther", name: "Luther", icon: "🧥" },
+  { id: "hann", name: "Hannibal", icon: "🍷" },
+  { id: "lod", name: "Line of Duty", icon: "🚨" },
+  { id: "broad", name: "Broadchurch", icon: "🌊" },
+  { id: "ment", name: "The Mentalist", icon: "🧠" },
+  { id: "pitt", name: "The Pitt", icon: "🏥" },
+  { id: "omitb", name: "Only Murders in the Building", icon: "🎙️" },
+  { id: "atla", name: "Avatar: The Last Airbender|أفاتار", icon: "🌪️" },
+  { id: "rm", name: "Rick and Morty", icon: "🛸" },
+  { id: "earth", name: "Planet Earth", icon: "🌍" },
+  { id: "sfu", name: "Six Feet Under", icon: "⚰️" },
+  { id: "hitch", name: "Alfred Hitchcock Presents|ألفريد هيتشكوك يقدم", icon: "🔪" },
 ];
 
 const make = (cat: Cat, rows: [Level, string, ...string[]][]): Q[] =>
@@ -620,10 +642,13 @@ export const groups: { name: string; items: [Cat, string][] }[] = [
     ["st", "Hawkins and the Upside Down|هوكينز والعالم المقلوب"], ["bb", "Walter White's world|عالم والتر وايت"],
     ["pb", "The escape from Fox River|الهروب من فوكس ريفر"], ["sq", "Deadly childhood games|ألعاب طفولة قاتلة"],
     ["mh", "The Professor and his crew|البروفيسور وعصابته"], ["fr", "Six friends in New York|ستة أصدقاء في نيويورك"] ] },
+  { name: "Comedy|كوميديا", items: [["parks", "Laughs and talk|ضحك وسوالف"], ["ted", "Laughs and talk|ضحك وسوالف"], ["lucy", "Laughs and talk|ضحك وسوالف"], ["honey", "Laughs and talk|ضحك وسوالف"], ["bbt", "Laughs and talk|ضحك وسوالف"], ["himym", "Laughs and talk|ضحك وسوالف"], ["snl", "Laughs and talk|ضحك وسوالف"], ["norton", "Laughs and talk|ضحك وسوالف"], ["rm", "Laughs and talk|ضحك وسوالف"]] },
+  { name: "Crime & Medical|جريمة وطب", items: [["house", "Cases and patients|قضايا ومرضى"], ["sher", "Cases and patients|قضايا ومرضى"], ["luther", "Cases and patients|قضايا ومرضى"], ["hann", "Cases and patients|قضايا ومرضى"], ["lod", "Cases and patients|قضايا ومرضى"], ["broad", "Cases and patients|قضايا ومرضى"], ["ment", "Cases and patients|قضايا ومرضى"], ["pitt", "Cases and patients|قضايا ومرضى"], ["omitb", "Cases and patients|قضايا ومرضى"]] },
+  { name: "Docs & Classics|وثائقي وكلاسيكيات", items: [["earth", "Docs and classics|وثائقي وقديم"], ["sfu", "Docs and classics|وثائقي وقديم"], ["hitch", "Docs and classics|وثائقي وقديم"]] },
   { name: "Movies|أفلام", items: [["dis", "Classic animated stories|قصص الرسوم الكلاسيكية"], ["mar", "Heroes, villains and stones|أبطال وأشرار وأحجار"], 
     ["mov", "Actors, directors and stories|ممثلون ومخرجون وقصص"], ["hp", "Hogwarts and magic|هوغوورتس والسحر"],
     ["emo", "Guess the title from emojis|خمّن العنوان من الإيموجي"], ["scn", "Name it from a described moment|اعرفه من وصف المشهد"] ] },
-  { name: "Anime|أنمي", items: [["db", "Saiyans and dragon balls|السايان وكرات التنين"], ["dn", "Kira against L|كيرا ضد إل"], ["op", "The Straw Hat pirates|قراصنة قبعة القش"], ["aot", "Titans and the walls|العمالقة والأسوار"], ["nar", "Ninjas of the Hidden Leaf|نينجا قرية الورق"]] },
+  { name: "Anime|أنمي", items: [["atla", "Elemental adventure|مغامرة العناصر"], ["db", "Saiyans and dragon balls|السايان وكرات التنين"], ["dn", "Kira against L|كيرا ضد إل"], ["op", "The Straw Hat pirates|قراصنة قبعة القش"], ["aot", "Titans and the walls|العمالقة والأسوار"], ["nar", "Ninjas of the Hidden Leaf|نينجا قرية الورق"]] },
   { name: "Games|ألعاب", items: [["gta", "Cities and their heroes|المدن وأبطالها"], ["mc", "Blocks, mobs and portals|مكعبات ووحوش وبوابات"], ["val", "Agents, weapons and rounds|العملاء والأسلحة والجولات"], ["rl", "Cars, boost and goals|سيارات وبوست وأهداف"]] },
   { name: "Sports|رياضة", items: [["ucl", "Europe's biggest nights|ليالي أوروبا الكبرى"], ["fb", "Clubs, cups and legends|أندية وبطولات وأساطير"]] },
   { name: "General|عامة", items: [["flag", "Name the country|اعرف الدولة من علمها"], ["cap", "Capitals of the world|عواصم العالم"], ["sci", "Space, body and nature|الفضاء والجسم والطبيعة"]] },
@@ -775,5 +800,235 @@ openQuestions.push(
     "Who won the 2004 Champions League?|من فاز بدوري الأبطال 2004؟/Porto|بورتو/Monaco|موناكو/AC Milan|ميلان/Valencia|فالنسيا",
     "Who scored the winning volley in the 2002 final?|من سجل الهدف الطائر في نهائي 2002؟/Zidane|زيدان/Raúl|راؤول/Figo|فيغو/Lúcio|لوسيو",
     "Which club won the first European Cup final in 1956?|من فاز بأول نهائي أوروبي 1956؟/Real Madrid|ريال مدريد/Reims|رانس/AC Milan|ميلان/Benfica|بنفيكا",
+  ]),
+);
+
+// Two easy then two medium.
+const six = (cat: Cat, rows: string[]): Q[] =>
+  rows.map((row, i) => { const [q, ...a] = row.split("/"); return { cat, level: i < 2 ? 0 : 1, q, a }; });
+
+openQuestions.push(
+  ...six("parks", [
+    "What is the town called?|ما اسم البلدة؟/Pawnee/Eagleton/Scranton/Springfield",
+    "Who is the main character?|من الشخصية الرئيسية؟/Leslie Knope/Ann Perkins/April Ludgate/Donna Meagle",
+    "Who is Leslie's meat-loving boss?|من مدير ليزلي عاشق اللحم؟/Ron Swanson/Tom Haverford/Jerry Gergich/Chris Traeger",
+    "Who plays Leslie Knope?|من يمثل ليزلي؟/Amy Poehler/Tina Fey/Rashida Jones/Aubrey Plaza",
+  ]),
+  ...six("ted", [
+    "Which sport's team does Ted coach in England?|فريق أي رياضة يدربه تيد في إنجلترا؟/Football|كرة القدم/Rugby|الرغبي/Cricket|الكريكيت/Basketball|السلة",
+    "What is the club called?|ما اسم النادي؟/AFC Richmond/West Ham/FC Dillon/Earls Court United",
+    "Who owns the club?|من مالكة النادي؟/Rebecca/Keeley/Sassy/Michelle",
+    "What is Ted's loyal assistant called?|ما لقب مساعد تيد الوفي؟/Coach Beard/Coach Taylor/Coach Steele/Coach Moss",
+  ]),
+  ...six("lucy", [
+    "Who stars as Lucy?|من بطلة دور لوسي؟/Lucille Ball/Betty White/Doris Day/Vivian Vance",
+    "What is Lucy's husband called?|ما اسم زوج لوسي؟/Ricky/Fred/Ralph/Eddie",
+    "What is Ricky's job?|ما عمل ريكي؟/Bandleader|قائد فرقة موسيقية/Lawyer|محام/Banker|مصرفي/Bus driver|سائق حافلة",
+    "What is the family name of Fred and Ethel?|ما اسم عائلة فريد وإيثل؟/Mertz/Kramden/Norton/McGillicuddy",
+  ]),
+  ...six("honey", [
+    "What is Ralph's job?|ما وظيفة رالف؟/Bus driver|سائق حافلة/Taxi driver|سائق أجرة/Postman|ساعي بريد/Cook|طباخ",
+    "What is Ralph's wife called?|ما اسم زوجة رالف؟/Alice/Trixie/Lucy/Ethel",
+    "Who plays Ralph Kramden?|من يمثل رالف؟/Jackie Gleason/Art Carney/Desi Arnaz/Phil Silvers",
+    "Who is Ralph's best friend and neighbour?|من صديق رالف وجاره؟/Ed Norton/Fred Mertz/Barney Rubble/Joe Fensterblau",
+  ]),
+  ...six("bbt", [
+    "What is Sheldon's famous word?|ما كلمة شيلدون الشهيرة؟/Bazinga/Boom/Gotcha/Zing",
+    "Who is the neighbour across the hall?|من الجارة المقابلة؟/Penny/Amy/Bernadette/Priya",
+    "In which city do they live?|في أي مدينة يعيشون؟/Pasadena/San Diego/Boston/Austin",
+    "Which friend goes to space?|أي صديق يسافر إلى الفضاء؟/Howard/Raj/Leonard/Stuart",
+  ]),
+  ...six("himym", [
+    "Who tells the story to his children?|من يروي القصة لأبنائه؟/Ted/Barney/Marshall/Robin",
+    "What is the friends' usual bar?|ما الحانة المعتادة؟/MacLaren's/Central Perk/Paddy's/Cheers",
+    "What is Ted's profession?|ما مهنة تيد؟/Architect|مهندس معماري/Lawyer|محام/Teacher of art|معلم رسم/Banker|مصرفي",
+    "Which country is Robin from?|من أي دولة روبن؟/Canada|كندا/Australia|أستراليا/England|إنجلترا/Ireland|أيرلندا",
+  ]),
+  ...six("snl", [
+    "From which city is SNL broadcast?|من أي مدينة يُبث البرنامج؟/New York|نيويورك/Los Angeles|لوس أنجلوس/Chicago|شيكاغو/Toronto|تورنتو",
+    "On which day does it air?|في أي يوم يُعرض؟/Saturday|السبت/Friday|الجمعة/Sunday|الأحد/Monday|الاثنين",
+    "Who created the show?|من مبتكر البرنامج؟/Lorne Michaels/Jimmy Fallon/Dick Ebersol/Seth Meyers",
+    "What is the fake news segment called?|ما اسم فقرة الأخبار الساخرة؟/Weekend Update/The Daily Report/Night News/Headline Hour",
+  ]),
+  ...six("norton", [
+    "What kind of show is it?|ما نوع البرنامج؟/Talk show|برنامج حواري/Game show|مسابقات/Cooking show|طبخ/Drama|دراما",
+    "Where do the guests sit together?|أين يجلس الضيوف معاً؟/On a sofa|على أريكة/At a desk|على مكتب/On stools|على كراسي عالية/On the floor|على الأرض",
+    "Which country is Graham Norton from?|من أي دولة غراهام نورتون؟/Ireland|أيرلندا/Scotland|اسكتلندا/England|إنجلترا/Australia|أستراليا",
+    "What happens to a bad storyteller in the red chair?|ماذا يحدث لصاحب القصة المملة في الكرسي الأحمر؟/The chair tips over|ينقلب الكرسي/Gets splashed|يُرش بالماء/A buzzer only|جرس فقط/Lights go out|تنطفئ الأنوار",
+  ]),
+  ...six("house", [
+    "What does Dr. House walk with?|بماذا يستعين هاوس للمشي؟/A cane|عصا/A wheelchair|كرسي متحرك/Crutches|عكازين/A walker|مشاية",
+    "Who plays Dr. House?|من يمثل د. هاوس؟/Hugh Laurie/Robert Sean Leonard/Omar Epps/Jesse Spencer",
+    "Who is House's best friend?|من صديق هاوس المقرب؟/Wilson/Foreman/Chase/Taub",
+    "Which painkiller is House addicted to?|ما المسكن الذي يدمنه هاوس؟/Vicodin/Morphine|المورفين/Tramadol|ترامادول/Aspirin|الأسبرين",
+  ]),
+  ...six("sher", [
+    "Who plays Sherlock?|من يمثل شيرلوك؟/Benedict Cumberbatch/Jonny Lee Miller/Robert Downey Jr./Tom Hiddleston",
+    "Who is Sherlock's flatmate?|من شريك شيرلوك في السكن؟/John Watson/Greg Lestrade/Mycroft/Moriarty",
+    "Who is Sherlock's arch-enemy?|من عدو شيرلوك اللدود؟/Moriarty/Magnussen/Mycroft/Anderson",
+    "What is the landlady called?|ما اسم صاحبة المنزل؟/Mrs Hudson/Mrs Turner/Molly/Mary",
+  ]),
+  ...six("luther", [
+    "Who plays John Luther?|من يمثل جون لوثر؟/Idris Elba/Daniel Craig/James Nesbitt/Chiwetel Ejiofor",
+    "In which city does Luther work?|في أي مدينة يعمل لوثر؟/London|لندن/Manchester|مانشستر/Glasgow|غلاسكو/Dublin|دبلن",
+    "What is Luther's job?|ما وظيفة لوثر؟/Detective|محقق/Lawyer|محام/Psychiatrist|طبيب نفسي/Journalist|صحفي",
+    "Which brilliant killer keeps returning to his life?|من القاتلة العبقرية التي تعود إلى حياته؟/Alice Morgan/Zoe Luther/Jenny Jones/Mary Day",
+  ]),
+  ...six("hann", [
+    "What is Hannibal's profession in the series?|ما مهنة هانيبال في المسلسل؟/Psychiatrist|طبيب نفسي/Dentist|طبيب أسنان/Teacher|معلم/Pilot|طيار",
+    "Who plays Hannibal in the series?|من يمثل هانيبال في المسلسل؟/Mads Mikkelsen/Anthony Hopkins/Hugh Dancy/Gaspard Ulliel",
+    "Who is the gifted profiler Hannibal befriends?|من المحلل الموهوب الذي يصادقه هانيبال؟/Will Graham/Jack Crawford/Frederick Chilton/Brian Zeller",
+    "Which author created Hannibal Lecter?|من الكاتب الذي ابتكر هانيبال ليكتر؟/Thomas Harris/Stephen King/James Patterson/Dan Brown",
+  ]),
+  ...six("lod", [
+    "What does the main team investigate?|في ماذا يحقق الفريق؟/Police corruption|فساد الشرطة/Bank fraud|احتيال البنوك/Cold cases|القضايا القديمة/Smuggling|التهريب",
+    "Which broadcaster's drama is it?|المسلسل من إنتاج أي قناة؟/BBC/ITV/Channel 4/Sky",
+    "What is the anti-corruption unit called?|ما اسم وحدة مكافحة الفساد؟/AC-12/MI5/CID-9/AC-7",
+    "Who is the unit's boss?|من رئيس الوحدة؟/Ted Hastings/Steve Arnott/Tony Gates/Ian Buckells",
+  ]),
+  ...six("broad", [
+    "What kind of crime starts the story?|ما الجريمة التي تبدأ بها القصة؟/A murder|جريمة قتل/A robbery|سرقة/A fire|حريق/A fraud|احتيال",
+    "What kind of place is Broadchurch?|ما طبيعة برودتشيرش؟/A coastal town|بلدة ساحلية/A big city|مدينة كبيرة/A mountain village|قرية جبلية/A desert town|بلدة صحراوية",
+    "Who plays detective Alec Hardy?|من يمثل المحقق أليك هاردي؟/David Tennant/Matt Smith/Idris Elba/Martin Freeman",
+    "Who plays detective Ellie Miller?|من تمثل المحققة إيلي ميلر؟/Olivia Colman/Jodie Whittaker/Keeley Hawes/Anna Friel",
+  ]),
+  ...six("ment", [
+    "What is the consultant's name?|ما اسم المستشار؟/Patrick Jane/Kimball Cho/Wayne Rigsby/Cal Lightman",
+    "Which drink does Jane love?|ما المشروب الذي يحبه جين؟/Tea|الشاي/Coffee|القهوة/Cola|الكولا/Juice|العصير",
+    "Which serial killer does Jane hunt?|من القاتل المتسلسل الذي يطارده جين؟/Red John/Blue Jack/The Joker/Black Tom",
+    "Who plays Patrick Jane?|من يمثل باتريك جين؟/Simon Baker/Tim Kang/Owain Yeoman/Tim Roth",
+  ]),
+  ...six("pitt", [
+    "Where is most of the show set?|أين تدور أغلب أحداثه؟/An emergency room|قسم طوارئ/A law firm|مكتب محاماة/A school|مدرسة/A police station|مركز شرطة",
+    "In which city is it set?|في أي مدينة يدور؟/Pittsburgh|بيتسبرغ/Chicago|شيكاغو/Boston|بوسطن/Seattle|سياتل",
+    "Who plays Dr. Robby?|من يمثل د. روبي؟/Noah Wyle/Hugh Laurie/George Clooney/Patrick Dempsey",
+    "How much of the shift does one episode of season 1 cover?|كم من المناوبة تغطي الحلقة في الموسم الأول؟/One hour|ساعة/Half a day|نصف يوم/One day|يوم/Ten minutes|عشر دقائق",
+  ]),
+  ...six("omitb", [
+    "What do the neighbours make about the crimes?|ماذا يصنع الجيران عن الجرائم؟/A podcast|بودكاست/A film|فيلماً/A comic|قصة مصورة/A newspaper|جريدة",
+    "Which singer and actress plays Mabel?|من المغنية التي تمثل مابل؟/Selena Gomez/Ariana Grande/Zendaya/Miley Cyrus",
+    "What is the building called?|ما اسم المبنى؟/The Arconia/The Dakota/The Plaza/The Ansonia",
+    "What is Martin Short's character's first name?|ما اسم شخصية مارتن شورت؟/Oliver/Charles/Howard/Teddy",
+  ]),
+  ...six("atla", [
+    "Who is the Avatar?|من هو الأفاتار؟/Aang/Zuko/Sokka/Iroh",
+    "What element does Katara bend?|أي عنصر تتحكم به كاتارا؟/Water|الماء/Fire|النار/Earth|الأرض/Air|الهواء",
+    "What is Aang's flying bison called?|ما اسم ثور آنغ الطائر؟/Appa/Momo/Naga/Pabu",
+    "Who is Zuko's uncle?|من عم زوكو؟/Iroh/Ozai/Zhao/Bumi",
+  ]),
+  ...six("rm", [
+    "What is Rick to Morty?|ما صلة ريك بمورتي؟/Grandfather|جده/Father|أبوه/Uncle|عمه/Teacher|معلمه",
+    "What is Morty's sister called?|ما اسم أخت مورتي؟/Summer/Beth/Jessica/Tammy",
+    "Which vegetable does Rick turn himself into?|إلى أي خضار يحول ريك نفسه؟/Pickle|مخلل خيار/Carrot|جزرة/Potato|بطاطس/Onion|بصلة",
+    "What is Morty's father called?|ما اسم والد مورتي؟/Jerry/Gene/Leonard/Brad",
+  ]),
+  ...six("earth", [
+    "What kind of series is Planet Earth?|ما نوع السلسلة؟/Nature documentary|وثائقي طبيعة/Sitcom|كوميديا/Game show|مسابقات/Cartoon|كرتون",
+    "Who narrates the British version?|من يروي النسخة البريطانية؟/David Attenborough/Morgan Freeman/Brian Cox/Bear Grylls",
+    "Which broadcaster made it?|أي هيئة أنتجتها؟/BBC/CNN/PBS/Al Jazeera",
+    "In Planet Earth II, what chases the baby iguana?|ماذا يطارد صغير الإغوانا؟/Snakes|الثعابين/Hawks|الصقور/Crabs|السرطانات/Foxes|الثعالب",
+  ]),
+  ...six("sfu", [
+    "What business does the family run?|ما عمل العائلة؟/A funeral home|دار جنازات/A restaurant|مطعم/A hotel|فندق/A farm|مزرعة",
+    "What is the family name?|ما اسم العائلة؟/Fisher/Soprano/Bluth/Gallagher",
+    "In which city is it set?|في أي مدينة يدور؟/Los Angeles|لوس أنجلوس/New York|نيويورك/Miami|ميامي/Portland|بورتلاند",
+    "Who plays David Fisher?|من يمثل ديفيد فيشر؟/Michael C. Hall/Peter Krause/Freddy Rodríguez/Jeremy Sisto",
+  ]),
+  ...six("hitch", [
+    "What is Hitchcock famous as the master of?|بماذا لُقب هيتشكوك بالسيد؟/Suspense|التشويق/Comedy|الكوميديا/Musicals|الأفلام الغنائية/Westerns|أفلام الغرب",
+    "Which of these films did Hitchcock direct?|أي فيلم من هذه أخرجه هيتشكوك؟/Psycho/Jaws/Gravity/The Shining",
+    "What kind of series is it?|ما نوع المسلسل؟/Anthology|قصة مستقلة كل حلقة/Soap opera|مسلسل طويل متصل/Reality|واقع/Cartoon|كرتون",
+    "Which country was Hitchcock born in?|في أي دولة وُلد هيتشكوك؟/England|إنجلترا/USA|أمريكا/France|فرنسا/Germany|ألمانيا",
+  ]),
+);
+
+openQuestions.push(
+  ...tough("parks", [
+    "What is Ron's secret jazz name?|ما الاسم السري لرون كعازف؟/Duke Silver/Johnny Karate/Bert Macklin/Burt Snakehole",
+    "What is the beloved mini horse called?|ما اسم الحصان القزم المحبوب؟/Li'l Sebastian/Champion/Little Joe/Butterscotch",
+  ]),
+  ...tough("ted", [
+    "Which player is the veteran captain in season 1?|من قائد الفريق المخضرم في الموسم الأول؟/Roy Kent/Jamie Tartt/Sam Obisanya/Dani Rojas",
+    "Which kit man becomes a coach?|أي مسؤول ملابس يصبح مدرباً؟/Nathan/Higgins/Isaac/Colin",
+  ]),
+  ...tough("lucy", [
+    "Which actor plays Ricky?|من يمثل ريكي؟/Desi Arnaz/William Frawley/Cesar Romero/Ricardo Montalbán",
+    "What is the tonic Lucy advertises in a famous episode?|ما اسم المقوي الذي تعلن عنه لوسي؟/Vitameatavegamin/Vitalux/Pepsodent/Geritol",
+  ]),
+  ...tough("honey", [
+    "Where does Ed Norton work?|أين يعمل إد نورتون؟/In the sewers|في المجاري/At a bank|في بنك/At a bakery|في مخبز/At the docks|في الميناء",
+    "What is Norton's wife called?|ما اسم زوجة نورتون؟/Trixie/Alice/Mildred/Agnes",
+  ]),
+  ...tough("bbt", [
+    "What is Amy's scientific field?|ما تخصص آيمي العلمي؟/Neurobiology|علم الأعصاب/Astrophysics|الفيزياء الفلكية/Microbiology|الأحياء الدقيقة/Geology|الجيولوجيا",
+    "What is Raj's dog called?|ما اسم كلبة راج؟/Cinnamon/Sugar/Pepper/Ginger",
+  ]),
+  ...tough("himym", [
+    "What was Robin's teenage pop name?|ما اسم روبن الفني في مراهقتها؟/Robin Sparkles/Robin Glitter/Robin Daggers/Robin Star",
+    "What instrument does the Mother play in the band?|ما الآلة التي تعزفها الأم في الفرقة؟/Bass guitar|غيتار البيس/Drums|الطبول/Violin|الكمان/Piano|البيانو",
+  ]),
+  ...tough("snl", [
+    "Who hosted the very first episode?|من قدم أول حلقة؟/George Carlin/Richard Pryor/Steve Martin/Chevy Chase",
+    "What is its famous studio number?|ما رقم الاستوديو الشهير؟/8H/6B/1A/3K",
+  ]),
+  ...tough("norton", [
+    "Which song contest does Norton commentate for the UK?|أي مسابقة غنائية يعلق عليها نورتون؟/Eurovision|يوروفيجن/The Voice|ذا فويس/X Factor|إكس فاكتور/Sanremo|سانريمو",
+    "Which priest did Norton play in Father Ted?|أي قس مثله نورتون في Father Ted؟/Father Noel/Father Dougal/Father Jack/Father Dick",
+  ]),
+  ...tough("house", [
+    "What is the hospital called?|ما اسم المستشفى؟/Princeton-Plainsboro/Seattle Grace/County General/Sacred Heart",
+    "Who is the hospital's dean of medicine for most of the series?|من عميدة المستشفى في أغلب المسلسل؟/Cuddy/Cameron/Thirteen/Masters",
+  ]),
+  ...tough("sher", [
+    "What is the first episode called?|ما اسم الحلقة الأولى؟/A Study in Pink/The Blind Banker/The Great Game/The Sign of Three",
+    "Who plays Mycroft?|من يمثل مايكروفت؟/Mark Gatiss/Steven Moffat/Rupert Graves/Andrew Scott",
+  ]),
+  ...tough("luther", [
+    "Who created Luther?|من مبتكر مسلسل لوثر؟/Neil Cross/Jed Mercurio/Chris Chibnall/Steven Moffat",
+    "Which actress plays Alice Morgan?|من تمثل أليس مورغان؟/Ruth Wilson/Indira Varma/Olivia Colman/Keeley Hawes",
+  ]),
+  ...tough("hann", [
+    "Who developed the TV series?|من طور المسلسل؟/Bryan Fuller/Vince Gilligan/David Fincher/Ryan Murphy",
+    "Who plays Jack Crawford?|من يمثل جاك كروفورد؟/Laurence Fishburne/Forest Whitaker/Delroy Lindo/Giancarlo Esposito",
+  ]),
+  ...tough("lod", [
+    "Which letter names the mysterious corrupt figure?|ما الحرف الذي يرمز للفاسد الغامض؟/H/X/M/K",
+    "Who created Line of Duty?|من مبتكر المسلسل؟/Jed Mercurio/Neil Cross/Chris Chibnall/Peter Moffat",
+  ]),
+  ...tough("broad", [
+    "What is the name of the boy who is killed?|ما اسم الفتى المقتول؟/Danny Latimer/Tom Miller/Jack Marshall/Mark Latimer",
+    "Who created Broadchurch?|من مبتكر المسلسل؟/Chris Chibnall/Jed Mercurio/Neil Cross/Russell T Davies",
+  ]),
+  ...tough("ment", [
+    "What symbol does Red John leave?|ما الرمز الذي يتركه ريد جون؟/A smiley face|وجه مبتسم/A rose|وردة/A cross|صليب/A star|نجمة",
+    "Who turns out to be Red John?|من يتضح أنه ريد جون؟/Thomas McAllister/Brett Stiles/Gale Bertram/Ray Haffner",
+  ]),
+  ...tough("pitt", [
+    "What is the charge nurse called?|ما اسم رئيسة التمريض؟/Dana/Perlah/Donnie/Kiara",
+    "How many hours is the shift in season 1?|كم ساعة مناوبة الموسم الأول؟/15/12/24/10",
+  ]),
+  ...tough("omitb", [
+    "Who is the victim in season 1?|من الضحية في الموسم الأول؟/Tim Kono/Ben Glenroy/Bunny Folger/Sazz Pataki",
+    "What was Charles's old detective TV show?|ما اسم مسلسل تشارلز البوليسي القديم؟/Brazzos/Kojak/Banacek/Columbo",
+  ]),
+  ...tough("atla", [
+    "What is Zuko's sister called?|ما اسم أخت زوكو؟/Azula/Mai/Ty Lee/Suki",
+    "Which princess becomes the moon spirit?|من الأميرة التي صارت روح القمر؟/Yue/Ursa/Kya/Kyoshi",
+  ]),
+  ...tough("rm", [
+    "What is Rick's home dimension label?|ما رمز بُعد ريك؟/C-137/C-131/J19-Zeta/D-99",
+    "Which blue creatures appear to complete a task then vanish?|ما الكائنات الزرقاء التي تنفذ المهمة ثم تختفي؟/Meeseeks/Gazorpians/Cromulons/Plumbuses",
+  ]),
+  ...tough("earth", [
+    "Who composed the main theme of Planet Earth II?|من ألّف موسيقى الجزء الثاني؟/Hans Zimmer/George Fenton/John Williams/Max Richter",
+    "Who composed the music of the 2006 series?|من ألّف موسيقى سلسلة 2006؟/George Fenton/Hans Zimmer/Steven Price/Howard Shore",
+  ]),
+  ...tough("sfu", [
+    "Who created the series?|من مبتكر المسلسل؟/Alan Ball/David Chase/Aaron Sorkin/David Simon",
+    "What is the younger sister called?|ما اسم الأخت الصغرى؟/Claire/Brenda/Ruth/Lisa",
+  ]),
+  ...tough("hitch", [
+    "What is the theme music called?|ما اسم موسيقى المقدمة؟/Funeral March of a Marionette/Danse Macabre/In the Hall of the Mountain King/Moonlight Sonata",
+    "In Lamb to the Slaughter, what is the weapon?|في حلقة Lamb to the Slaughter ما أداة الجريمة؟/A leg of lamb|فخذ خروف/A candlestick|شمعدان/A knife|سكين/A rope|حبل",
   ]),
 );
