@@ -1,7 +1,7 @@
 import type { Lang } from "./questions";
 export const tr = (s: string, lang: Lang) => { const [en, ar] = s.split("|"); return lang === "ar" ? ar ?? en : en; };
 export const ui = {
-  title: "Fandom Trivia|تحدي المعجبين", tagline: "Shows, games & anime. How big a fan are you?|مسلسلات وألعاب وأنمي. ما مدى معرفتك؟",
+  title: "Hsbna Allah|حسبنا الله", tagline: "Shows, games & anime. How big a fan are you?|مسلسلات وألعاب وأنمي. ما مدى معرفتك؟",
   mode: "Mode|النمط", classic: "Trivia|أسئلة", guess: "Guess the character|خمّن الشخصية",
   category: "Category|التصنيف", all: "All categories|كل التصنيفات", difficulty: "Difficulty|الصعوبة",
   easy: "Easy|سهل", medium: "Medium|متوسط", hard: "Hard|صعب", impossible: "Impossible|مستحيل",
