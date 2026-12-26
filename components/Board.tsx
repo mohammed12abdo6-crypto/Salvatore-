@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { categories, openQuestions, questions, type Cat, type Lang, type Q } from "@/lib/questions";
+import { categories, groups, openQuestions, questions, type Cat, type Lang, type Q } from "@/lib/questions";
 import { tr } from "@/lib/i18n";
 
 const ALL = [...questions, ...openQuestions];
@@ -137,23 +137,39 @@ export default function Board({ lang }: { lang: Lang }) {
   // 1. Categories
   if (step === "cats") return (
     <div className="space-y-4">
-      <p className="font-bold">{t("Pick 6 categories|اختاروا 6 فئات")} ({picked.length}/6)</p>
-      <div className="grid grid-cols-2 gap-3">
-        {categories.map(c => {
-          const on = picked.includes(c.id);
-          return (
-            <button key={c.id} aria-pressed={on} disabled={!on && picked.length === 6}
-              onClick={() => setPicked(on ? picked.filter(x => x !== c.id) : [...picked, c.id])}
-              className={`overflow-hidden rounded-2xl border disabled:opacity-30 ${on ? "border-purple-300 bg-purple-600/40" : "border-purple-500/20 bg-white/[0.03]"}`}>
-              <span className="block bg-gradient-to-br from-purple-800 to-black py-5 text-5xl">{c.icon}</span>
-              <span className="block p-3 text-sm font-bold">{on ? "✓ " : ""}{t(c.name)}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="sticky bottom-0 grid grid-cols-2 gap-2 bg-[#08050d] py-3">
-        <button onClick={() => setPicked(shuffle(categories.map(c => c.id)).slice(0, 6))} className={btn}>🎲 {t("Surprise me|اختار عني")}</button>
-        <button onClick={() => setStep("teams")} disabled={picked.length !== 6} className={primary}>{t("Next|التالي")}</button>
+      {groups.map(group => (
+        <section key={group.name}>
+          <h2 className="mb-3 border-b border-purple-500/40 pb-2 text-xl font-black">
+            {t(group.name)} <span className="text-sm font-normal text-zinc-400">{group.items.length} {t("categories|فئات")}</span>
+          </h2>
+          <div className="grid grid-cols-2 gap-3">
+            {group.items.map(([id, about]) => {
+              const c = categories.find(x => x.id === id)!;
+              const on = picked.includes(id);
+              return (
+                <button key={id} aria-pressed={on} disabled={!on && picked.length === 6}
+                  onClick={() => setPicked(on ? picked.filter(x => x !== id) : [...picked, id])}
+                  className={`flex flex-col overflow-hidden rounded-2xl border-2 text-start disabled:opacity-30 ${on ? "border-purple-300 bg-purple-600/40" : "border-purple-500/20 bg-white/[0.03]"}`}>
+                  <span className="relative flex h-24 w-full items-center justify-center bg-gradient-to-br from-purple-600 via-purple-900 to-black text-5xl">
+                    {c.icon}
+                    {on && <span className="absolute end-2 top-2 rounded-full bg-white px-2 text-sm font-black text-purple-700">✓</span>}
+                  </span>
+                  <span className="px-3 pt-2 text-sm font-bold">{t(c.name)}</span>
+                  <span className="px-3 pb-3 text-xs text-zinc-400">{t(about)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      <div className="sticky bottom-0 -mx-4 space-y-2 border-t border-purple-500/30 bg-[#08050d] px-4 py-3">
+        <p className="text-sm">
+          {picked.length === 6 ? t("Ready! Tap Next.|جاهزين! اضغط التالي.") : `${t("Pick 6 categories. Left:|اختاروا 6 فئات. باقي:")} ${6 - picked.length}`}
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          <button onClick={() => setPicked(shuffle(categories.map(c => c.id)).slice(0, 6))} className={btn}>🎲 {t("Surprise me|اختار عني")}</button>
+          <button onClick={() => setStep("teams")} disabled={picked.length !== 6} className={primary}>{t("Next|التالي")}</button>
+        </div>
       </div>
     </div>
   );

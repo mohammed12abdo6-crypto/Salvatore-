@@ -1,6 +1,6 @@
 export type Lang = "en" | "ar";
 export type Level = 0 | 1 | 2 | 3;
-export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr";
+export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
 export type Q = { cat: Cat; level: Level; q: string; a: string[]; tough?: boolean }; // tough = the 500 board tier
@@ -25,6 +25,9 @@ export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "hp", name: "Harry Potter|هاري بوتر", icon: "🪄" },
   { id: "mh", name: "Money Heist|لا كاسا دي بابيل", icon: "🎭" },
   { id: "fr", name: "Friends|فريندز", icon: "☕" },
+  { id: "flag", name: "Flags|الأعلام", icon: "🏳️" },
+  { id: "cap", name: "Capitals|العواصم", icon: "🏙️" },
+  { id: "sci", name: "Science|علوم", icon: "🔬" },
 ];
 
 const make = (cat: Cat, rows: [Level, string, ...string[]][]): Q[] =>
@@ -543,3 +546,74 @@ openQuestions.push(
     "What is the name of Ross's second wife?|ما اسم زوجة روس الثانية؟/Emily|إميلي/Carol|كارول/Charlie|تشارلي/Elizabeth|إليزابيث",
   ]),
 );
+
+openQuestions.push(
+  ...nine("flag", [
+    "Which country has this flag? 🇸🇦|علم أي دولة هذا؟ 🇸🇦/Saudi Arabia|السعودية/UAE|الإمارات/Qatar|قطر/Oman|عمان",
+    "Which country has this flag? 🇯🇵|علم أي دولة هذا؟ 🇯🇵/Japan|اليابان/China|الصين/South Korea|كوريا الجنوبية/Vietnam|فيتنام",
+    "Which country has this flag? 🇧🇷|علم أي دولة هذا؟ 🇧🇷/Brazil|البرازيل/Portugal|البرتغال/Argentina|الأرجنتين/Colombia|كولومبيا",
+    "Which country has this flag? 🇨🇦|علم أي دولة هذا؟ 🇨🇦/Canada|كندا/Austria|النمسا/Peru|بيرو/Switzerland|سويسرا",
+    "Which country has this flag? 🇿🇦|علم أي دولة هذا؟ 🇿🇦/South Africa|جنوب أفريقيا/Kenya|كينيا/Jamaica|جامايكا/Ghana|غانا",
+    "Which country has this flag? 🇬🇷|علم أي دولة هذا؟ 🇬🇷/Greece|اليونان/Uruguay|الأوروغواي/Israel|إسرائيل/Finland|فنلندا",
+    "Which country has this flag? 🇰🇿|علم أي دولة هذا؟ 🇰🇿/Kazakhstan|كازاخستان/Uzbekistan|أوزبكستان/Palau|بالاو/Kyrgyzstan|قيرغيزستان",
+    "Which country has this flag? 🇧🇹|علم أي دولة هذا؟ 🇧🇹/Bhutan|بوتان/Wales|ويلز/Sri Lanka|سريلانكا/Nepal|نيبال",
+    "Which country has this flag? 🇲🇿|علم أي دولة هذا؟ 🇲🇿/Mozambique|موزمبيق/Angola|أنغولا/Zimbabwe|زيمبابوي/Zambia|زامبيا",
+  ]),
+  ...nine("cap", [
+    "What is the capital of Egypt?|ما عاصمة مصر؟/Cairo|القاهرة/Alexandria|الإسكندرية/Giza|الجيزة/Luxor|الأقصر",
+    "What is the capital of France?|ما عاصمة فرنسا؟/Paris|باريس/Lyon|ليون/Marseille|مارسيليا/Nice|نيس",
+    "What is the capital of Japan?|ما عاصمة اليابان؟/Tokyo|طوكيو/Osaka|أوساكا/Kyoto|كيوتو/Nagoya|ناغويا",
+    "What is the capital of Turkey?|ما عاصمة تركيا؟/Ankara|أنقرة/Istanbul|إسطنبول/Izmir|إزمير/Bursa|بورصة",
+    "What is the capital of Canada?|ما عاصمة كندا؟/Ottawa|أوتاوا/Toronto|تورنتو/Vancouver|فانكوفر/Montreal|مونتريال",
+    "What is the capital of Morocco?|ما عاصمة المغرب؟/Rabat|الرباط/Casablanca|الدار البيضاء/Marrakesh|مراكش/Fez|فاس",
+    "What is the capital of Australia?|ما عاصمة أستراليا؟/Canberra|كانبرا/Sydney|سيدني/Melbourne|ملبورن/Perth|بيرث",
+    "What is the capital of Switzerland?|ما عاصمة سويسرا؟ (federal city)/Bern|برن/Zurich|زيورخ/Geneva|جنيف/Basel|بازل",
+    "What is the capital of Brazil?|ما عاصمة البرازيل؟/Brasília|برازيليا/Rio de Janeiro|ريو دي جانيرو/São Paulo|ساو باولو/Salvador|سلفادور",
+  ]),
+  ...nine("sci", [
+    "What do plants take in from the air?|ماذا تأخذ النباتات من الهواء؟/Carbon dioxide|ثاني أكسيد الكربون/Oxygen|الأكسجين/Nitrogen|النيتروجين/Helium|الهيليوم",
+    "Which planet is known as the Red Planet?|ما الكوكب الأحمر؟/Mars|المريخ/Venus|الزهرة/Jupiter|المشتري/Mercury|عطارد",
+    "What is the chemical formula of water?|ما الصيغة الكيميائية للماء؟/H2O/CO2/O2/NaCl",
+    "Which is the largest organ of the human body?|ما أكبر عضو في جسم الإنسان؟/Skin|الجلد/Liver|الكبد/Brain|الدماغ/Lungs|الرئتان",
+    "What is the chemical symbol for gold?|ما الرمز الكيميائي للذهب؟/Au/Ag/Gd/Go",
+    "How many bones does an adult human have?|كم عظمة في جسم البالغ؟/206/186/226/256",
+    "Which part of the cell produces most of its energy?|أي جزء في الخلية ينتج معظم طاقتها؟/Mitochondria|الميتوكوندريا/Nucleus|النواة/Ribosome|الرايبوسوم/Membrane|الغشاء",
+    "Which planet has the shortest day?|أي كوكب يومه الأقصر؟/Jupiter|المشتري/Saturn|زحل/Earth|الأرض/Mercury|عطارد",
+    "Which gas is most common in Earth's atmosphere?|ما أكثر غاز في الغلاف الجوي؟/Nitrogen|النيتروجين/Oxygen|الأكسجين/Argon|الأرغون/Carbon dioxide|ثاني أكسيد الكربون",
+  ]),
+);
+
+openQuestions.push(
+  ...tough("flag", [
+    "Which country has this flag? 🇰🇮|علم أي دولة هذا؟ 🇰🇮/Kiribati|كيريباتي/Nauru|ناورو/Tuvalu|توفالو/Fiji|فيجي",
+    "Which country has this flag? 🇸🇨|علم أي دولة هذا؟ 🇸🇨/Seychelles|سيشل/Mauritius|موريشيوس/Comoros|جزر القمر/Vanuatu|فانواتو",
+    "Which country has this flag? 🇱🇸|علم أي دولة هذا؟ 🇱🇸/Lesotho|ليسوتو/Eswatini|إسواتيني/Botswana|بوتسوانا/Malawi|ملاوي",
+  ]),
+  ...tough("cap", [
+    "What is the capital of Mongolia?|ما عاصمة منغوليا؟/Ulaanbaatar|أولان باتور/Astana|أستانا/Bishkek|بيشكيك/Tashkent|طشقند",
+    "What is the capital of Burkina Faso?|ما عاصمة بوركينا فاسو؟/Ouagadougou|واغادوغو/Bamako|باماكو/Niamey|نيامي/Lomé|لومي",
+    "What is the capital of Bhutan?|ما عاصمة بوتان؟/Thimphu|تيمفو/Kathmandu|كاتماندو/Dhaka|دكا/Paro|بارو",
+  ]),
+  ...tough("sci", [
+    "What is the chemical symbol for tungsten?|ما رمز عنصر التنغستن؟/W/Tu/Tg/Sn",
+    "What is the smallest bone in the human body?|ما أصغر عظمة في جسم الإنسان؟/Stapes|الركاب/Incus|السندان/Malleus|المطرقة/Patella|الرضفة",
+    "What is the atomic number of iron?|ما العدد الذري للحديد؟/26/24/28/29",
+  ]),
+);
+
+// Sections and short descriptions for the category picker.
+export const groups: { name: string; items: [Cat, string][] }[] = [
+  { name: "Series|مسلسلات", items: [
+    ["ser", "Famous shows and their characters|مسلسلات مشهورة وشخصياتها"], ["tvd", "Mystic Falls and the Salvatores|ميستيك فولز والأخوان سالفاتور"],
+    ["twd", "Survivors and walkers|الناجون والسائرون"], ["got", "Houses, swords and dragons|العائلات والسيوف والتنانين"],
+    ["st", "Hawkins and the Upside Down|هوكينز والعالم المقلوب"], ["bb", "Walter White's world|عالم والتر وايت"],
+    ["pb", "The escape from Fox River|الهروب من فوكس ريفر"], ["sq", "Deadly childhood games|ألعاب طفولة قاتلة"],
+    ["mh", "The Professor and his crew|البروفيسور وعصابته"], ["fr", "Six friends in New York|ستة أصدقاء في نيويورك"] ] },
+  { name: "Movies|أفلام", items: [
+    ["mov", "Actors, directors and stories|ممثلون ومخرجون وقصص"], ["hp", "Hogwarts and magic|هوغوورتس والسحر"],
+    ["emo", "Guess the title from emojis|خمّن العنوان من الإيموجي"], ["scn", "Name it from a described moment|اعرفه من وصف المشهد"] ] },
+  { name: "Anime|أنمي", items: [["aot", "Titans and the walls|العمالقة والأسوار"], ["nar", "Ninjas of the Hidden Leaf|نينجا قرية الورق"]] },
+  { name: "Games|ألعاب", items: [["val", "Agents, weapons and rounds|العملاء والأسلحة والجولات"], ["rl", "Cars, boost and goals|سيارات وبوست وأهداف"]] },
+  { name: "Sports|رياضة", items: [["fb", "Clubs, cups and legends|أندية وبطولات وأساطير"]] },
+  { name: "General|عامة", items: [["flag", "Name the country|اعرف الدولة من علمها"], ["cap", "Capitals of the world|عواصم العالم"], ["sci", "Space, body and nature|الفضاء والجسم والطبيعة"]] },
+];
