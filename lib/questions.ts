@@ -1,6 +1,6 @@
 export type Lang = "en" | "ar";
 export type Level = 0 | 1 | 2 | 3;
-export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci" | "mar" | "dis" | "op" | "dn" | "db" | "mc" | "gta" | "off" | "boy" | "peak" | "ucl" | "parks" | "ted" | "lucy" | "honey" | "bbt" | "himym" | "snl" | "norton" | "house" | "sher" | "luther" | "hann" | "lod" | "broad" | "ment" | "pitt" | "omitb" | "atla" | "rm" | "earth" | "sfu" | "hitch";
+export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci" | "mar" | "dis" | "op" | "dn" | "db" | "mc" | "gta" | "off" | "boy" | "peak" | "ucl" | "parks" | "ted" | "lucy" | "honey" | "bbt" | "himym" | "snl" | "norton" | "house" | "sher" | "luther" | "hann" | "lod" | "broad" | "ment" | "pitt" | "omitb" | "atla" | "rm" | "earth" | "sfu" | "hitch" | "sop" | "wire" | "bcs" | "mad" | "cher" | "bob" | "succ" | "td" | "amer" | "fargo" | "dex" | "slow" | "left" | "silo" | "loki" | "rop" | "knight" | "spn" | "tz" | "dune";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
 export type Q = { cat: Cat; level: Level; q: string; a: string[]; tough?: boolean }; // tough = the 500 board tier
@@ -61,6 +61,26 @@ export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "earth", name: "Planet Earth", icon: "🌍" },
   { id: "sfu", name: "Six Feet Under", icon: "⚰️" },
   { id: "hitch", name: "Alfred Hitchcock Presents|ألفريد هيتشكوك يقدم", icon: "🔪" },
+  { id: "sop", name: "The Sopranos", icon: "🦆" },
+  { id: "wire", name: "The Wire", icon: "📞" },
+  { id: "bcs", name: "Better Call Saul", icon: "⚖️" },
+  { id: "mad", name: "Mad Men", icon: "🥃" },
+  { id: "cher", name: "Chernobyl", icon: "☢️" },
+  { id: "bob", name: "Band of Brothers", icon: "🪖" },
+  { id: "succ", name: "Succession", icon: "💼" },
+  { id: "td", name: "True Detective", icon: "🕵️" },
+  { id: "amer", name: "The Americans", icon: "🕶️" },
+  { id: "fargo", name: "Fargo", icon: "❄️" },
+  { id: "dex", name: "Dexter", icon: "🩸" },
+  { id: "slow", name: "Slow Horses", icon: "🐎" },
+  { id: "left", name: "The Leftovers", icon: "🚪" },
+  { id: "silo", name: "Silo", icon: "🛢️" },
+  { id: "loki", name: "Loki", icon: "⏳" },
+  { id: "rop", name: "The Rings of Power", icon: "💍" },
+  { id: "knight", name: "A Knight of the Seven Kingdoms", icon: "🛡️" },
+  { id: "spn", name: "Supernatural", icon: "👻" },
+  { id: "tz", name: "The Twilight Zone", icon: "🌓" },
+  { id: "dune", name: "Dune: Prophecy", icon: "🏜️" },
 ];
 
 const make = (cat: Cat, rows: [Level, string, ...string[]][]): Q[] =>
@@ -645,6 +665,8 @@ export const groups: { name: string; items: [Cat, string][] }[] = [
   { name: "Comedy|كوميديا", items: [["parks", "Laughs and talk|ضحك وسوالف"], ["ted", "Laughs and talk|ضحك وسوالف"], ["lucy", "Laughs and talk|ضحك وسوالف"], ["honey", "Laughs and talk|ضحك وسوالف"], ["bbt", "Laughs and talk|ضحك وسوالف"], ["himym", "Laughs and talk|ضحك وسوالف"], ["snl", "Laughs and talk|ضحك وسوالف"], ["norton", "Laughs and talk|ضحك وسوالف"], ["rm", "Laughs and talk|ضحك وسوالف"]] },
   { name: "Crime & Medical|جريمة وطب", items: [["house", "Cases and patients|قضايا ومرضى"], ["sher", "Cases and patients|قضايا ومرضى"], ["luther", "Cases and patients|قضايا ومرضى"], ["hann", "Cases and patients|قضايا ومرضى"], ["lod", "Cases and patients|قضايا ومرضى"], ["broad", "Cases and patients|قضايا ومرضى"], ["ment", "Cases and patients|قضايا ومرضى"], ["pitt", "Cases and patients|قضايا ومرضى"], ["omitb", "Cases and patients|قضايا ومرضى"]] },
   { name: "Docs & Classics|وثائقي وكلاسيكيات", items: [["earth", "Docs and classics|وثائقي وقديم"], ["sfu", "Docs and classics|وثائقي وقديم"], ["hitch", "Docs and classics|وثائقي وقديم"]] },
+  { name: "Drama|دراما", items: [["sop", "Crime, power and history|جريمة وسلطة وتاريخ"], ["wire", "Crime, power and history|جريمة وسلطة وتاريخ"], ["bcs", "Crime, power and history|جريمة وسلطة وتاريخ"], ["mad", "Crime, power and history|جريمة وسلطة وتاريخ"], ["cher", "Crime, power and history|جريمة وسلطة وتاريخ"], ["bob", "Crime, power and history|جريمة وسلطة وتاريخ"], ["succ", "Crime, power and history|جريمة وسلطة وتاريخ"], ["td", "Crime, power and history|جريمة وسلطة وتاريخ"], ["amer", "Crime, power and history|جريمة وسلطة وتاريخ"], ["fargo", "Crime, power and history|جريمة وسلطة وتاريخ"], ["dex", "Crime, power and history|جريمة وسلطة وتاريخ"], ["slow", "Crime, power and history|جريمة وسلطة وتاريخ"], ["left", "Crime, power and history|جريمة وسلطة وتاريخ"]] },
+  { name: "Fantasy & Sci-Fi|خيال وخيال علمي", items: [["silo", "Other worlds and powers|عوالم وقوى خارقة"], ["loki", "Other worlds and powers|عوالم وقوى خارقة"], ["rop", "Other worlds and powers|عوالم وقوى خارقة"], ["knight", "Other worlds and powers|عوالم وقوى خارقة"], ["spn", "Other worlds and powers|عوالم وقوى خارقة"], ["tz", "Other worlds and powers|عوالم وقوى خارقة"], ["dune", "Other worlds and powers|عوالم وقوى خارقة"]] },
   { name: "Movies|أفلام", items: [["dis", "Classic animated stories|قصص الرسوم الكلاسيكية"], ["mar", "Heroes, villains and stones|أبطال وأشرار وأحجار"], 
     ["mov", "Actors, directors and stories|ممثلون ومخرجون وقصص"], ["hp", "Hogwarts and magic|هوغوورتس والسحر"],
     ["emo", "Guess the title from emojis|خمّن العنوان من الإيموجي"], ["scn", "Name it from a described moment|اعرفه من وصف المشهد"] ] },
@@ -1030,5 +1052,211 @@ openQuestions.push(
   ...tough("hitch", [
     "What is the theme music called?|ما اسم موسيقى المقدمة؟/Funeral March of a Marionette/Danse Macabre/In the Hall of the Mountain King/Moonlight Sonata",
     "In Lamb to the Slaughter, what is the weapon?|في حلقة Lamb to the Slaughter ما أداة الجريمة؟/A leg of lamb|فخذ خروف/A candlestick|شمعدان/A knife|سكين/A rope|حبل",
+  ]),
+);
+
+openQuestions.push(
+  ...six("sop", [
+    "Who is the main character?|من الشخصية الرئيسية؟/Tony Soprano/Paulie/Silvio/Christopher",
+    "Which US state is the show set in?|في أي ولاية تدور الأحداث؟/New Jersey|نيوجيرسي/Texas|تكساس/Nevada|نيفادا/Florida|فلوريدا",
+    "What is Tony's wife called?|ما اسم زوجة توني؟/Carmela/Adriana/Janice/Livia",
+    "Who plays Tony?|من يمثل توني؟/James Gandolfini/Michael Imperioli/Steve Van Zandt/Robert De Niro",
+  ]),
+  ...six("wire", [
+    "Which city is the show about?|عن أي مدينة يتحدث المسلسل؟/Baltimore|بالتيمور/Detroit|ديترويت/Chicago|شيكاغو/Oakland|أوكلاند",
+    "What do police use to listen to suspects?|بماذا تتنصت الشرطة على المشتبهين؟/A wiretap|التنصت على الهاتف/A drone|طائرة مسيرة/A lie detector|جهاز كشف الكذب/A satellite|قمر صناعي",
+    "Who robs drug dealers with a shotgun?|من يسطو على تجار المخدرات ببندقية؟/Omar Little/Bubbles/Wee-Bey/Cutty",
+    "Who plays Stringer Bell?|من يمثل سترينغر بيل؟/Idris Elba/Wood Harris/Michael K. Williams/Dominic West",
+  ]),
+  ...six("bcs", [
+    "What is Jimmy McGill's later name?|ما اسم جيمي ماكغيل لاحقاً؟/Saul Goodman/Mike/Gus/Howard",
+    "What is Jimmy's profession?|ما مهنة جيمي؟/Lawyer|محام/Doctor|طبيب/Chemist|كيميائي/Cop|شرطي",
+    "What is Jimmy's brother called?|ما اسم أخي جيمي؟/Chuck/Howard/Marco/Nacho",
+    "Who is Jimmy's partner and later wife?|من شريكة جيمي وزوجته لاحقاً؟/Kim Wexler/Francesca/Betsy/Stacey",
+  ]),
+  ...six("mad", [
+    "What industry do the characters work in?|في أي مجال يعملون؟/Advertising|الإعلانات/Banking|البنوك/Law|المحاماة/Film|السينما",
+    "In which decade does most of the story happen?|في أي عقد تدور أغلب القصة؟/1960s|الستينيات/1940s|الأربعينيات/1980s|الثمانينيات/1920s|العشرينيات",
+    "Who is the lead character?|من الشخصية الرئيسية؟/Don Draper/Roger Sterling/Pete Campbell/Bert Cooper",
+    "Who starts as Don's secretary and becomes a copywriter?|من تبدأ سكرتيرة وتصير كاتبة إعلانات؟/Peggy Olson/Joan/Betty/Megan",
+  ]),
+  ...six("cher", [
+    "What kind of disaster is the series about?|عن أي كارثة يتحدث المسلسل؟/Nuclear|نووية/Flood|فيضان/Earthquake|زلزال/Plane crash|تحطم طائرة",
+    "In which year did the disaster happen?|في أي عام وقعت الكارثة؟/1986/1979/1991/2001",
+    "Which city near the plant is evacuated?|أي مدينة قرب المفاعل أُخليت؟/Pripyat|بريبيات/Minsk|مينسك/Kursk|كورسك/Odesa|أوديسا",
+    "Who plays the scientist Legasov?|من يمثل العالم ليغاسوف؟/Jared Harris/Stellan Skarsgård/Paul Ritter/Emily Watson",
+  ]),
+  ...six("bob", [
+    "Which war is it about?|عن أي حرب يتحدث؟/World War II|الحرب العالمية الثانية/World War I|الحرب العالمية الأولى/Vietnam|فيتنام/Korea|كوريا",
+    "What is the company called?|ما اسم السرية؟/Easy Company/Able Company/Dog Company/Fox Company",
+    "Which officer is the main leader of the story?|من الضابط القائد في القصة؟/Winters/Nixon/Speirs/Compton",
+    "How many episodes does it have?|كم عدد حلقاته؟/10/5/8/13",
+  ]),
+  ...six("succ", [
+    "What is the family name?|ما اسم العائلة؟/Roy/Stark/Ewing/Carrington",
+    "What kind of empire does the family run?|أي إمبراطورية تديرها العائلة؟/Media|إعلام/Oil|نفط/Fashion|أزياء/Cars|سيارات",
+    "What is the father called?|ما اسم الأب؟/Logan/Kendall/Roman/Connor",
+    "What is the company called?|ما اسم الشركة؟/Waystar Royco/GoJo/Pierce Global/Vaulter",
+  ]),
+  ...six("td", [
+    "What is the job of the main characters?|ما عمل الشخصيات الرئيسية؟/Detectives|محققون/Doctors|أطباء/Teachers|معلمون/Pilots|طيارون",
+    "Does each season tell a new story?|هل كل موسم قصة جديدة؟/Yes|نعم/No|لا/Only season 2|الثاني فقط/Only season 4|الرابع فقط",
+    "Who plays Rust Cohle?|من يمثل رست كول؟/Matthew McConaughey/Woody Harrelson/Colin Farrell/Mahershala Ali",
+    "In which state is season 1 set?|في أي ولاية يدور الموسم الأول؟/Louisiana|لويزيانا/California|كاليفورنيا/Alaska|ألاسكا/Arkansas|أركنساس",
+  ]),
+  ...six("amer", [
+    "The couple secretly spy for which country?|الزوجان يتجسسان سراً لصالح أي دولة؟/Soviet Union|الاتحاد السوفيتي/China|الصين/Cuba|كوبا/Britain|بريطانيا",
+    "In which decade is it set?|في أي عقد تدور الأحداث؟/1980s|الثمانينيات/1950s|الخمسينيات/1960s|الستينيات/2000s|الألفينات",
+    "What is the wife called?|ما اسم الزوجة؟/Elizabeth/Martha/Nina/Sandra",
+    "What is the neighbour's job?|ما وظيفة الجار؟/FBI agent|عميل FBI/Police officer|شرطي/Senator|سيناتور/Journalist|صحفي",
+  ]),
+  ...six("fargo", [
+    "What is the weather like in most of the story?|كيف الجو في أغلب القصة؟/Snowy|ثلجي/Desert heat|حر صحراوي/Tropical|استوائي/Foggy swamp|مستنقع ضبابي",
+    "Which brothers made the original film?|أي أخوين صنعا الفيلم الأصلي؟/Coen|كوين/Russo|روسو/Duffer|دافر/Wachowski|واتشوسكي",
+    "Who plays Lorne Malvo in season 1?|من يمثل لورن مالفو؟/Billy Bob Thornton/Martin Freeman/Ewan McGregor/Jon Hamm",
+    "What is Martin Freeman's character called?|ما اسم شخصية مارتن فريمان؟/Lester Nygaard/Gus Grimly/Lou Solverson/Ed Blumquist",
+  ]),
+  ...six("dex", [
+    "In which city does Dexter live?|في أي مدينة يعيش ديكستر؟/Miami|ميامي/Seattle|سياتل/Boston|بوسطن/Dallas|دالاس",
+    "What is Dexter's sister called?|ما اسم أخت ديكستر؟/Debra/Rita/Hannah/Lumen",
+    "Who taught Dexter his code?|من علّم ديكستر القانون الخاص به؟/Harry/Brian/Batista/Masuka",
+    "What does Dexter keep from his victims?|بماذا يحتفظ من ضحاياه؟/Blood slides|شرائح دم/Photos|صور/Rings|خواتم/Teeth|أسنان",
+  ]),
+  ...six("slow", [
+    "What do the main characters work as?|ماذا يعمل الأبطال؟/Spies|جواسيس/Jockeys|فرسان/Chefs|طباخون/Firefighters|إطفائيون",
+    "Who plays Jackson Lamb?|من يمثل جاكسون لامب؟/Gary Oldman/Jonathan Pryce/Hugo Weaving/Bill Nighy",
+    "Where are the rejected agents sent?|إلى أين يُرسل العملاء المغضوب عليهم؟/Slough House/The Park/Thames House/The Circus",
+    "Who plays River Cartwright?|من يمثل ريفر كارترايت؟/Jack Lowden/Freddie Fox/Christopher Chung/Dustin Demri-Burns",
+  ]),
+  ...six("left", [
+    "What happened to 2% of the world?|ماذا حدث لـ2% من العالم؟/They vanished|اختفوا/They fell asleep|ناموا/They lost memory|فقدوا الذاكرة/They became rich|صاروا أغنياء",
+    "What is Kevin Garvey's job?|ما وظيفة كيفن غارفي؟/Police chief|رئيس الشرطة/Priest|قس/Doctor|طبيب/Teacher|معلم",
+    "What colour does the silent cult wear?|ما لون لباس الجماعة الصامتة؟/White|أبيض/Black|أسود/Red|أحمر/Blue|أزرق",
+    "What is the cult called?|ما اسم الجماعة؟/Guilty Remnant/Holy Wayne/The Departed/The Watchers",
+  ]),
+  ...six("silo", [
+    "Where do the people live?|أين يعيش الناس؟/Underground|تحت الأرض/On a space station|محطة فضائية/Under the sea|تحت البحر/On a ship|على سفينة",
+    "What are they told about the outside?|ماذا قيل لهم عن الخارج؟/It is deadly|قاتل/It is paradise|جنة/It is all ocean|كله بحر/It is empty of light|بلا ضوء",
+    "Who is the main character?|من البطلة؟/Juliette/Allison/Martha/Lukas",
+    "Who plays Juliette?|من تمثل جولييت؟/Rebecca Ferguson/Rashida Jones/Harriet Walter/Emily Blunt",
+  ]),
+  ...six("loki", [
+    "Who plays Loki?|من يمثل لوكي؟/Tom Hiddleston/Chris Hemsworth/Owen Wilson/Sebastian Stan",
+    "Who is Loki's brother?|من أخو لوكي؟/Thor|ثور/Odin|أودين/Hulk|هالك/Vision|فيجن",
+    "What is the time police organisation called?|ما اسم منظمة شرطة الزمن؟/TVA/SHIELD/SWORD/HYDRA",
+    "Who is the female Loki variant?|من النسخة الأنثى من لوكي؟/Sylvie/Ravonna/Sif/Verity",
+  ]),
+  ...six("rop", [
+    "What are the rings tied to in this world?|في أي عالم تدور القصة؟/Middle-earth|الأرض الوسطى/Westeros|ويستروس/Narnia|نارنيا/Asgard|أسغارد",
+    "Which elf hunts Sauron?|أي جنية تطارد ساورون؟/Galadriel|غالادريل/Arwen|أروين/Tauriel|تورييل/Bronwyn|برونوين",
+    "Which disguise does Sauron use in season 1?|باسم من يتنكر ساورون في الموسم الأول؟/Halbrand/Arondir/Isildur/Elendil",
+    "What is the island kingdom of men called?|ما اسم مملكة البشر في الجزيرة؟/Númenor|نومينور/Gondor|غوندور/Rohan|روهان/Mordor|موردور",
+  ]),
+  ...six("knight", [
+    "In which world is the story set?|في أي عالم تدور القصة؟/Westeros|ويستروس/Middle-earth|الأرض الوسطى/Narnia|نارنيا/Arrakis|أراكيس",
+    "What is the knight's young squire called?|ما لقب مرافق الفارس الصغير؟/Egg|إيغ/Pod|بود/Bran|بران/Olly|أولي",
+    "What is the hedge knight called?|ما اسم الفارس الجوال؟/Dunk|دنك/Bronn|برون/Jorah|جوراه/Gendry|جندري",
+    "Which family is Egg secretly from?|إيغ سراً من أي عائلة؟/Targaryen|تارغاريان/Lannister|لانستر/Baratheon|باراثيون/Tyrell|تايرل",
+  ]),
+  ...six("spn", [
+    "What are the two brothers called?|ما اسم الأخوين؟/Sam and Dean|سام ودين/Stefan and Damon|ستيفان وديمون/Phil and Stu|فيل وستو/Tom and Luke|توم ولوك",
+    "What do the brothers hunt?|ماذا يصطاد الأخوان؟/Monsters|الوحوش/Treasure|الكنوز/Criminals|المجرمين/Animals|الحيوانات",
+    "Which angel helps them?|أي ملاك يساعدهما؟/Castiel|كاستيل/Gadreel|غادريل/Balthazar|بالثازار/Uriel|أوريل",
+    "What car do they drive?|ما سيارتهما؟/Chevrolet Impala/Ford Mustang/Dodge Charger/Pontiac GTO",
+  ]),
+  ...six("tz", [
+    "What kind of series is it?|ما نوع المسلسل؟/Anthology|قصة مستقلة كل حلقة/Sitcom|كوميديا/Reality|واقع/Sports|رياضة",
+    "Was the original filmed in colour or black and white?|هل صُور الأصلي بالألوان أم أبيض وأسود؟/Black and white|أبيض وأسود/Colour|ألوان/Half and half|نصف ونصف/Animated|رسوم",
+    "Who created and hosted the original?|من مبتكر ومقدم النسخة الأصلية؟/Rod Serling/Alfred Hitchcock/Ray Bradbury/Orson Welles",
+    "What breaks at the end of Time Enough at Last?|ماذا ينكسر في نهاية Time Enough at Last؟/His glasses|نظارته/His watch|ساعته/A window|نافذة/A mirror|مرآة",
+  ]),
+  ...six("dune", [
+    "What is the desert planet of the Dune universe called?|ما الكوكب الصحراوي في عالم ديون؟/Arrakis|أراكيس/Tatooine|تاتوين/Caladan|كالادان/Vulcan|فولكان",
+    "Which order is the series about?|عن أي جماعة يتحدث المسلسل؟/Bene Gesserit|بني جيسيريت/Jedi|الجيداي/Spacing Guild|نقابة الفضاء/Mentats|المنتات",
+    "Which family are sisters Valya and Tula from?|من أي عائلة الأختان فاليا وتولا؟/Harkonnen|هاركونن/Atreides|أتريديس/Corrino|كورينو/Richese|ريشيس",
+    "Who plays Valya Harkonnen?|من تمثل فاليا هاركونن؟/Emily Watson/Olivia Williams/Jodhi May/Rebecca Ferguson",
+  ]),
+);
+
+openQuestions.push(
+  ...tough("sop", [
+    "What is the strip club called?|ما اسم الملهى الذي يجتمعون فيه؟/Bada Bing/Vesuvio/Satriale's/Crazy Horse",
+    "Who created the show?|من مبتكر المسلسل؟/David Chase/Terence Winter/Matthew Weiner/David Simon",
+  ]),
+  ...tough("wire", [
+    "Who created The Wire?|من مبتكر المسلسل؟/David Simon/David Chase/Ed Zwick/Shawn Ryan",
+    "Which actor plays McNulty?|من يمثل ماكنولتي؟/Dominic West/Wendell Pierce/John Doman/Clarke Peters",
+  ]),
+  ...tough("bcs", [
+    "What does Chuck believe he is sensitive to?|بماذا يعتقد تشاك أنه يتحسس؟/Electricity|الكهرباء/Sunlight|الشمس/Noise|الضجيج/Water|الماء",
+    "At which food chain does he work under the name Gene?|في أي محل يعمل باسم جين؟/Cinnabon/Subway/Dunkin'/KFC",
+  ]),
+  ...tough("mad", [
+    "What is Don Draper's real name?|ما الاسم الحقيقي لدون درابر؟/Dick Whitman/Adam Whitman/Jack Draper/Frank Cosgrove",
+    "Who created Mad Men?|من مبتكر المسلسل؟/Matthew Weiner/David Chase/Aaron Sorkin/Alan Ball",
+  ]),
+  ...tough("cher", [
+    "Which reactor number exploded?|ما رقم المفاعل المنفجر؟/4/1/2/3",
+    "Who was the deputy chief engineer in charge of the test?|من نائب كبير المهندسين المشرف على الاختبار؟/Dyatlov|دياتلوف/Akimov|أكيموف/Toptunov|توبتونوف/Bryukhanov|بريوخانوف",
+  ]),
+  ...tough("bob", [
+    "Which actor plays Captain Sobel?|من يمثل الكابتن سوبل؟/David Schwimmer/Damian Lewis/Ron Livingston/Matthew Perry",
+    "Which airborne division is Easy Company part of?|إلى أي فرقة محمولة جواً تتبع السرية؟/101st/82nd/11th/17th",
+  ]),
+  ...tough("succ", [
+    "What is Shiv's husband's family name?|ما اسم عائلة زوج شيف؟/Wambsgans/Hirsch/Matsson/Pierce",
+    "Who created Succession?|من مبتكر المسلسل؟/Jesse Armstrong/Adam McKay/Armando Iannucci/Peter Morgan",
+  ]),
+  ...tough("td", [
+    "Who created the series?|من مبتكر المسلسل؟/Nic Pizzolatto/Cary Fukunaga/Issa López/Noah Hawley",
+    "What is the subtitle of season 4?|ما عنوان الموسم الرابع؟/Night Country/Polar Night/Dead of Winter/White Out",
+  ]),
+  ...tough("amer", [
+    "Who plays Philip?|من يمثل فيليب؟/Matthew Rhys/Noah Emmerich/Costa Ronin/Brandon Dirden",
+    "What is the daughter called?|ما اسم الابنة؟/Paige/Kimberly/Kelly/Hope",
+  ]),
+  ...tough("fargo", [
+    "Who developed the TV series?|من طور المسلسل؟/Noah Hawley/Vince Gilligan/Joel Coen/Nic Pizzolatto",
+    "Which officer doubts Lester in season 1?|أي شرطية تشك بليستر؟/Molly Solverson/Gloria Burgle/Indira Olmstead/Peggy Blumquist",
+  ]),
+  ...tough("dex", [
+    "Who plays the Trinity Killer?|من يمثل قاتل الثالوث؟/John Lithgow/Jimmy Smits/Colin Hanks/Ray Stevenson",
+    "What is Dexter's boat called?|ما اسم قارب ديكستر؟/Slice of Life/Dark Passenger/Sea Dexter/Bay Harbor",
+  ]),
+  ...tough("slow", [
+    "Who wrote the books?|من مؤلف الروايات؟/Mick Herron/John le Carré/Ian Fleming/Len Deighton",
+    "Who plays Diana Taverner?|من تمثل ديانا تافرنر؟/Kristin Scott Thomas/Saskia Reeves/Olivia Cooke/Sophie Okonedo",
+  ]),
+  ...tough("left", [
+    "Who plays Nora Durst?|من تمثل نورا ديرست؟/Carrie Coon/Amy Brenneman/Liv Tyler/Ann Dowd",
+    "Who co-created the show with Damon Lindelof?|من شارك ليندلوف في ابتكار المسلسل؟/Tom Perrotta/Carlton Cuse/J.J. Abrams/Peter Berg",
+  ]),
+  ...tough("silo", [
+    "Who wrote the books?|من مؤلف الروايات؟/Hugh Howey/Andy Weir/Blake Crouch/Pierce Brown",
+    "In which department does Juliette work at first?|في أي قسم تعمل جولييت أولاً؟/Mechanical|الميكانيك/IT|تقنية المعلومات/Judicial|القضاء/Supply|التموين",
+  ]),
+  ...tough("loki", [
+    "What is the talking clock mascot called?|ما اسم الساعة الناطقة؟/Miss Minutes/Miss Time/Tick Tock/Lady Clock",
+    "Who plays Agent Mobius?|من يمثل موبيوس؟/Owen Wilson/Ke Huy Quan/Eugene Cordero/Paul Rudd",
+  ]),
+  ...tough("rop", [
+    "What is the dwarven kingdom called?|ما اسم مملكة الأقزام؟/Khazad-dûm/Erebor/Eregion/Lindon",
+    "Which elven smith forges the rings?|من الحداد الجني الذي يصنع الخواتم؟/Celebrimbor/Gil-galad/Círdan/Elrond",
+  ]),
+  ...tough("knight", [
+    "Where is the season 1 tourney held?|أين تقام بطولة الموسم الأول؟/Ashford/Harrenhal/Lannisport/King's Landing",
+    "Who plays Dunk?|من يمثل دنك؟/Peter Claffey/Dexter Sol Ansell/Bertie Carvel/Daniel Ings",
+  ]),
+  ...tough("spn", [
+    "What year is the Impala?|ما موديل الإمبالا؟/1967/1969/1965/1972",
+    "Who plays Dean?|من يمثل دين؟/Jensen Ackles/Jared Padalecki/Misha Collins/Jeffrey Dean Morgan",
+  ]),
+  ...tough("tz", [
+    "Who stars in Nightmare at 20,000 Feet?|من بطل حلقة Nightmare at 20,000 Feet؟/William Shatner/Burgess Meredith/Robert Redford/Leonard Nimoy",
+    "In To Serve Man, what is the alien book?|في حلقة To Serve Man ما حقيقة الكتاب؟/A cookbook|كتاب طبخ/A law book|كتاب قانون/A medical book|كتاب طب/A star map|خريطة نجوم",
+  ]),
+  ...tough("dune", [
+    "Who plays Desmond Hart?|من يمثل ديزموند هارت؟/Travis Fimmel/Mark Strong/Josh Heuston/Chris Mason",
+    "About how many years before Paul Atreides is it set?|قبل بول أتريديس بكم سنة تقريباً؟/10,000/1,000/100/50,000",
   ]),
 );
