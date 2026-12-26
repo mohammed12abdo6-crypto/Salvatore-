@@ -1,6 +1,6 @@
 export type Lang = "en" | "ar";
 export type Level = 0 | 1 | 2 | 3;
-export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci";
+export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci" | "mar" | "dis" | "op" | "dn" | "db" | "mc" | "gta" | "off" | "boy" | "peak" | "ucl";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
 export type Q = { cat: Cat; level: Level; q: string; a: string[]; tough?: boolean }; // tough = the 500 board tier
@@ -28,6 +28,17 @@ export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "flag", name: "Flags|الأعلام", icon: "🏳️" },
   { id: "cap", name: "Capitals|العواصم", icon: "🏙️" },
   { id: "sci", name: "Science|علوم", icon: "🔬" },
+  { id: "mar", name: "Marvel|مارفل", icon: "🦸" },
+  { id: "dis", name: "Disney|ديزني", icon: "🏰" },
+  { id: "op", name: "One Piece|ون بيس", icon: "🏴‍☠️" },
+  { id: "dn", name: "Death Note|مذكرة الموت", icon: "📓" },
+  { id: "db", name: "Dragon Ball|دراغون بول", icon: "🐲" },
+  { id: "mc", name: "Minecraft|ماين كرافت", icon: "⛏️" },
+  { id: "gta", name: "GTA|قراند", icon: "🚓" },
+  { id: "off", name: "The Office|ذا أوفيس", icon: "📎" },
+  { id: "boy", name: "The Boys|ذا بويز", icon: "💥" },
+  { id: "peak", name: "Peaky Blinders|بيكي بلايندرز", icon: "🧢" },
+  { id: "ucl", name: "Champions League|دوري الأبطال", icon: "🏆" },
 ];
 
 const make = (cat: Cat, rows: [Level, string, ...string[]][]): Q[] =>
@@ -603,17 +614,166 @@ openQuestions.push(
 
 // Sections and short descriptions for the category picker.
 export const groups: { name: string; items: [Cat, string][] }[] = [
-  { name: "Series|مسلسلات", items: [
+  { name: "Series|مسلسلات", items: [["peak", "The Shelby family|عائلة شيلبي"], ["boy", "Heroes gone bad|أبطال فاسدون"], ["off", "Life at Dunder Mifflin|الحياة في دندر ميفلن"], 
     ["ser", "Famous shows and their characters|مسلسلات مشهورة وشخصياتها"], ["tvd", "Mystic Falls and the Salvatores|ميستيك فولز والأخوان سالفاتور"],
     ["twd", "Survivors and walkers|الناجون والسائرون"], ["got", "Houses, swords and dragons|العائلات والسيوف والتنانين"],
     ["st", "Hawkins and the Upside Down|هوكينز والعالم المقلوب"], ["bb", "Walter White's world|عالم والتر وايت"],
     ["pb", "The escape from Fox River|الهروب من فوكس ريفر"], ["sq", "Deadly childhood games|ألعاب طفولة قاتلة"],
     ["mh", "The Professor and his crew|البروفيسور وعصابته"], ["fr", "Six friends in New York|ستة أصدقاء في نيويورك"] ] },
-  { name: "Movies|أفلام", items: [
+  { name: "Movies|أفلام", items: [["dis", "Classic animated stories|قصص الرسوم الكلاسيكية"], ["mar", "Heroes, villains and stones|أبطال وأشرار وأحجار"], 
     ["mov", "Actors, directors and stories|ممثلون ومخرجون وقصص"], ["hp", "Hogwarts and magic|هوغوورتس والسحر"],
     ["emo", "Guess the title from emojis|خمّن العنوان من الإيموجي"], ["scn", "Name it from a described moment|اعرفه من وصف المشهد"] ] },
-  { name: "Anime|أنمي", items: [["aot", "Titans and the walls|العمالقة والأسوار"], ["nar", "Ninjas of the Hidden Leaf|نينجا قرية الورق"]] },
-  { name: "Games|ألعاب", items: [["val", "Agents, weapons and rounds|العملاء والأسلحة والجولات"], ["rl", "Cars, boost and goals|سيارات وبوست وأهداف"]] },
-  { name: "Sports|رياضة", items: [["fb", "Clubs, cups and legends|أندية وبطولات وأساطير"]] },
+  { name: "Anime|أنمي", items: [["db", "Saiyans and dragon balls|السايان وكرات التنين"], ["dn", "Kira against L|كيرا ضد إل"], ["op", "The Straw Hat pirates|قراصنة قبعة القش"], ["aot", "Titans and the walls|العمالقة والأسوار"], ["nar", "Ninjas of the Hidden Leaf|نينجا قرية الورق"]] },
+  { name: "Games|ألعاب", items: [["gta", "Cities and their heroes|المدن وأبطالها"], ["mc", "Blocks, mobs and portals|مكعبات ووحوش وبوابات"], ["val", "Agents, weapons and rounds|العملاء والأسلحة والجولات"], ["rl", "Cars, boost and goals|سيارات وبوست وأهداف"]] },
+  { name: "Sports|رياضة", items: [["ucl", "Europe's biggest nights|ليالي أوروبا الكبرى"], ["fb", "Clubs, cups and legends|أندية وبطولات وأساطير"]] },
   { name: "General|عامة", items: [["flag", "Name the country|اعرف الدولة من علمها"], ["cap", "Capitals of the world|عواصم العالم"], ["sci", "Space, body and nature|الفضاء والجسم والطبيعة"]] },
 ];
+
+openQuestions.push(
+  ...nine("mar", [
+    "Who carries the hammer Mjolnir?|من يحمل المطرقة ميولنير؟/Thor|ثور/Hulk|هالك/Loki|لوكي/Hawkeye|هوك آي",
+    "What colour is the Hulk?|ما لون هالك؟/Green|أخضر/Red|أحمر/Blue|أزرق/Grey|رمادي",
+    "What is Captain America's shield mainly known to be made of?|مم صُنع درع كابتن أمريكا؟/Vibranium|فيبرانيوم/Adamantium|أدمانتيوم/Steel|فولاذ/Titanium|تيتانيوم",
+    "Who is the main villain of Avengers: Endgame?|من الشرير الرئيسي في إندغيم؟/Thanos|ثانوس/Ultron|ألترون/Loki|لوكي/Kang|كانغ",
+    "How many Infinity Stones are there?|كم عدد أحجار اللانهاية؟/6/4/5/7",
+    "What is Black Widow's real name?|ما الاسم الحقيقي للأرملة السوداء؟/Natasha Romanoff|ناتاشا رومانوف/Wanda Maximoff|واندا ماكسيموف/Carol Danvers|كارول دانفرز/Pepper Potts|بيبر بوتس",
+  ]),
+  ...nine("dis", [
+    "What does Cinderella leave behind at the ball?|ماذا تترك سندريلا في الحفل؟/A glass slipper|حذاء زجاجي/A ring|خاتم/A crown|تاج/A glove|قفاز",
+    "What grows when Pinocchio lies?|ماذا يكبر عندما يكذب بينوكيو؟/His nose|أنفه/His ears|أذناه/His feet|قدماه/His hands|يداه",
+    "Who is Aladdin's blue friend?|من صديق علاء الدين الأزرق؟/The Genie|الجني/Abu|أبو/Iago|ياغو/Jafar|جعفر",
+    "What is Simba's father called?|ما اسم والد سيمبا؟/Mufasa|موفاسا/Scar|سكار/Rafiki|رافيكي/Zazu|زازو",
+    "What is Ariel's fish friend called?|ما اسم السمكة صديقة أرييل؟/Flounder|فلاوندر/Sebastian|سيباستيان/Scuttle|سكاتل/Dory|دوري",
+    "What is the name of Andy's cowboy toy?|ما اسم دمية راعي البقر عند آندي؟/Woody|وودي/Buzz|باز/Rex|ريكس/Jessie|جيسي",
+  ]),
+  ...nine("op", [
+    "Who is the main character of One Piece?|من بطل ون بيس؟/Luffy|لوفي/Zoro|زورو/Sanji|سانجي/Ace|إيس",
+    "What does Luffy want to become?|ماذا يريد لوفي أن يصبح؟/King of the Pirates|ملك القراصنة/A Marine|جندي بحرية/Hokage|هوكاجي/A chef|طباخاً",
+    "Which hat is Luffy famous for?|ما القبعة التي يشتهر بها لوفي؟/Straw hat|قبعة القش/Top hat|قبعة سوداء طويلة/Cowboy hat|قبعة رعاة البقر/Helmet|خوذة",
+    "How many swords does Zoro fight with in his signature style?|بكم سيف يقاتل زورو بأسلوبه الشهير؟/3/1/2/4",
+    "Who is the cook of the Straw Hats?|من طباخ طاقم قبعة القش؟/Sanji|سانجي/Usopp|أوسوب/Franky|فرانكي/Brook|بروك",
+    "Who is the crew's doctor?|من طبيب الطاقم؟/Chopper|تشوبر/Robin|روبن/Nami|نامي/Jinbe|جينبي",
+  ]),
+  ...nine("dn", [
+    "What happens to a person whose name is written in the Death Note?|ماذا يحدث لمن يُكتب اسمه في المذكرة؟/They die|يموت/They sleep|ينام/They forget|ينسى/They vanish|يختفي",
+    "Who finds the Death Note?|من يجد المذكرة؟/Light|لايت/L|إل/Near|نير/Matsuda|ماتسودا",
+    "What fruit does Ryuk love?|ما الفاكهة التي يحبها ريوك؟/Apples|التفاح/Bananas|الموز/Grapes|العنب/Oranges|البرتقال",
+    "What name does the public give to Light as a killer?|ما الاسم الذي يطلقه الناس على القاتل؟/Kira|كيرا/Zero|زيرو/Joker|الجوكر/Shinigami|شينيغامي",
+    "Who is the genius detective hunting Kira?|من المحقق العبقري الذي يطارد كيرا؟/L|إل/Soichiro|سويتشيرو/Ryuk|ريوك/Mikami|ميكامي",
+    "What is the second Kira's name?|ما اسم كيرا الثانية؟/Misa|ميسا/Sayu|سايو/Naomi|ناعومي/Takada|تاكادا",
+  ]),
+  ...nine("db", [
+    "Who is the main hero of Dragon Ball?|من بطل دراغون بول؟/Goku|غوكو/Vegeta|فيجيتا/Gohan|غوهان/Krillin|كريلين",
+    "How many Dragon Balls are there?|كم عدد كرات التنين؟/7/5/6/9",
+    "What is Goku's famous energy attack?|ما هجمة غوكو الشهيرة؟/Kamehameha|كاميهاميها/Rasengan|راسينغان/Getsuga|غيتسوغا/Galick Gun|غاليك غن",
+    "What is the name of the dragon summoned on Earth?|ما اسم تنين الأرض؟/Shenron|شينرون/Porunga|بورونغا/Icarus|إيكاروس/Haku|هاكو",
+    "What race is Goku?|من أي جنس غوكو؟/Saiyan|سايان/Namekian|ناميكي/Human|بشري/Android|آلي",
+    "Who is Goku's first son?|من ابن غوكو الأول؟/Gohan|غوهان/Goten|غوتين/Trunks|ترانكس/Uub|أوب",
+  ]),
+  ...nine("mc", [
+    "What green mob explodes near players?|ما الوحش الأخضر الذي ينفجر؟/Creeper|كريبر/Zombie|زومبي/Skeleton|هيكل عظمي/Slime|سلايم",
+    "What do you need to mine first to get wood?|من أين تحصل على الخشب؟/Trees|الأشجار/Stone|الحجر/Sand|الرمل/Water|الماء",
+    "What is the default male character called?|ما اسم الشخصية الأساسية؟/Steve|ستيف/Herobrine|هيروبراين/Max|ماكس/Sam|سام",
+    "Which dimension do you reach through an obsidian portal?|أي بُعد تدخله ببوابة الأوبسيديان؟/The Nether|النذر (العالم السفلي)/The End|النهاية/Aether|الأيثر/Overworld|العالم العلوي",
+    "Which boss lives in The End?|ما الزعيم الموجود في The End؟/Ender Dragon|تنين الإندر/Wither|ويذر/Warden|واردن/Elder Guardian|الحارس الأكبر",
+    "Which company bought Mojang in 2014?|أي شركة اشترت Mojang عام 2014؟/Microsoft|مايكروسوفت/Sony|سوني/Google|غوغل/Amazon|أمازون",
+  ]),
+  ...nine("gta", [
+    "Which company makes GTA?|ما الشركة المطورة لسلسلة GTA؟/Rockstar Games/Ubisoft/EA/Activision",
+    "What does GTA stand for?|ماذا تعني GTA؟/Grand Theft Auto/Great Town Action/Grand Turbo Arena/Gang Turf Attack",
+    "What is the fictional city in GTA V called?|ما اسم المدينة في GTA V؟/Los Santos|لوس سانتوس/Liberty City|ليبرتي سيتي/Vice City|فايس سيتي/San Fierro|سان فييرو",
+    "Who is the hero of GTA San Andreas?|من بطل سان أندرياس؟/CJ|سي جي/Tommy|تومي/Niko|نيكو/Franklin|فرانكلين",
+    "How many playable protagonists does GTA V's story have?|كم بطلاً تلعب بهم في قصة GTA V؟/3/1/2/4",
+    "Who is the hero of GTA IV?|من بطل GTA IV؟/Niko Bellic|نيكو بيليك/Claude|كلود/Michael|مايكل/Johnny Klebitz|جوني",
+  ]),
+  ...nine("off", [
+    "In which city is the US Office branch?|في أي مدينة فرع المكتب؟/Scranton|سكرانتون/Stamford|ستامفورد/Utica|يوتيكا/Albany|ألباني",
+    "Who is the regional manager at the start?|من المدير الإقليمي في البداية؟/Michael Scott|مايكل سكوت/Dwight|دوايت/Jim|جيم/Toby|توبي",
+    "Who does Jim fall in love with?|من يحب جيم؟/Pam|بام/Angela|أنجيلا/Kelly|كيلي/Erin|إيرين",
+    "What does Dwight farm?|ماذا يزرع دوايت؟/Beets|الشمندر/Corn|الذرة/Potatoes|البطاطس/Carrots|الجزر",
+    "Who works in HR and Michael dislikes?|من موظف الموارد البشرية الذي يكرهه مايكل؟/Toby|توبي/Oscar|أوسكار/Kevin|كيفن/Stanley|ستانلي",
+    "Who plays Michael Scott?|من يمثل مايكل سكوت؟/Steve Carell|ستيف كارل/John Krasinski|جون كراسينسكي/Rainn Wilson|رين ويلسون/Ed Helms|إد هيلمز",
+  ]),
+  ...nine("boy", [
+    "What is the company that manages superheroes called?|ما الشركة التي تدير الأبطال الخارقين؟/Vought|فوت/Stark|ستارك/LexCorp|ليكس كورب/Oscorp|أوزكورب",
+    "Who leads The Seven?|من قائد السبعة؟/Homelander|هوملاندر/A-Train|إيه ترين/The Deep|ذا ديب/Black Noir|بلاك نوار",
+    "Who leads The Boys?|من قائد الأولاد؟/Butcher|بوتشر/Hughie|هيوي/Frenchie|فرنشي/MM|إم إم",
+    "What is the drug that gives powers called?|ما اسم المادة التي تمنح القوى؟/Compound V|المركب V/Extremis|إكستريميس/Venom|فينوم/Kryptonite|كريبتونيت",
+    "Which speedster kills Hughie's girlfriend?|أي بطل سريع قتل حبيبة هيوي؟/A-Train|إيه ترين/Shockwave|شوكويف/Homelander|هوملاندر/The Deep|ذا ديب",
+    "What is Starlight's real first name?|ما الاسم الحقيقي لستارلايت؟/Annie|آني/Maggie|ماغي/Kimiko|كيميكو/Becca|بيكا",
+  ]),
+  ...nine("peak", [
+    "In which city is Peaky Blinders set?|في أي مدينة تدور بيكي بلايندرز؟/Birmingham|برمنغهام/London|لندن/Liverpool|ليفربول/Manchester|مانشستر",
+    "What is the gang's family name?|ما اسم عائلة العصابة؟/Shelby|شيلبي/Solomons|سولومونز/Gray|غراي/Changretta|تشانغريتا",
+    "What item of clothing is the gang famous for?|بأي قطعة ملابس تشتهر العصابة؟/Flat caps|القبعات المسطحة/Red scarves|الأوشحة الحمراء/White gloves|القفازات البيضاء/Top hats|القبعات الطويلة",
+    "Who is Tommy's older brother?|من أخو تومي الأكبر؟/Arthur|آرثر/John|جون/Finn|فين/Michael|مايكل",
+    "What is the aunt who helps run the business called?|ما اسم العمة التي تدير العمل؟/Polly|بولي/Ada|آدا/Grace|غريس/Lizzie|ليزي",
+    "Which animal is central to the family's betting business?|أي حيوان أساس رهانات العائلة؟/Horses|الخيول/Dogs|الكلاب/Camels|الجمال/Roosters|الديكة",
+  ]),
+  ...nine("ucl", [
+    "Which city does Real Madrid play in?|في أي مدينة يلعب ريال مدريد؟/Madrid|مدريد/Barcelona|برشلونة/Seville|إشبيلية/Valencia|فالنسيا",
+    "Which English club is nicknamed the Red Devils?|أي نادٍ يلقب بالشياطين الحمر؟/Manchester United|مانشستر يونايتد/Liverpool|ليفربول/Arsenal|أرسنال/Chelsea|تشيلسي",
+    "In which country does Bayern Munich play?|في أي دولة يلعب بايرن ميونخ؟/Germany|ألمانيا/Austria|النمسا/Switzerland|سويسرا/Netherlands|هولندا",
+    "Who won the 2023 Champions League?|من فاز بدوري الأبطال 2023؟/Manchester City|مانشستر سيتي/Inter|إنتر/Real Madrid|ريال مدريد/Bayern|بايرن",
+    "Which club did Liverpool beat in the 2005 final?|من هزم ليفربول في نهائي 2005؟/AC Milan|ميلان/Juventus|يوفنتوس/Porto|بورتو/Monaco|موناكو",
+    "Who is the competition's all-time top scorer?|من الهداف التاريخي لدوري الأبطال؟/Cristiano Ronaldo|كريستيانو رونالدو/Messi|ميسي/Lewandowski|ليفاندوفسكي/Benzema|بنزيما",
+  ]),
+);
+
+openQuestions.push(
+  ...tough("mar", [
+    "On which planet is the Soul Stone obtained?|على أي كوكب يوجد حجر الروح؟/Vormir|فورمير/Titan|تيتان/Xandar|زاندار/Sakaar|ساكار",
+    "What was the first film of the Marvel Cinematic Universe?|ما أول فيلم في عالم مارفل السينمائي؟/Iron Man|آيرون مان/The Incredible Hulk|هالك/Thor|ثور/Captain America|كابتن أمريكا",
+    "What is the name of Thor's axe?|ما اسم فأس ثور؟/Stormbreaker|ستورم بريكر/Gungnir|غونغنير/Jarnbjorn|يارنبيورن/Hofund|هوفوند",
+  ]),
+  ...tough("dis", [
+    "What was Disney's first full-length animated film?|ما أول فيلم رسوم طويل لديزني؟/Snow White|بياض الثلج/Pinocchio|بينوكيو/Fantasia|فانتازيا/Bambi|بامبي",
+    "What is the villain in The Little Mermaid called?|ما اسم شريرة حورية البحر؟/Ursula|أورسولا/Maleficent|ماليفيسنت/Cruella|كرويلا/Gothel|غوثيل",
+    "What is Mulan's little dragon called?|ما اسم تنين مولان الصغير؟/Mushu|موشو/Cri-Kee|كريكي/Khan|خان/Sisu|سيسو",
+  ]),
+  ...tough("op", [
+    "What was the crew's first ship called?|ما اسم أول سفينة للطاقم؟/Going Merry|غوينغ ميري/Thousand Sunny|ثاوزند ساني/Red Force|ريد فورس/Moby Dick|موبي ديك",
+    "Who gave Luffy the straw hat?|من أعطى لوفي قبعة القش؟/Shanks|شانكس/Roger|روجر/Garp|غارب/Rayleigh|رايلي",
+    "Who is the author of One Piece?|من مؤلف ون بيس؟/Eiichiro Oda|إيتشيرو أودا/Masashi Kishimoto|كيشيموتو/Tite Kubo|تايت كوبو/Akira Toriyama|أكيرا تورياما",
+  ]),
+  ...tough("dn", [
+    "If no cause is written, how does the victim die?|إذا لم يُكتب السبب كيف يموت الضحية؟/Heart attack|سكتة قلبية/Accident|حادث/Poison|سم/In sleep|أثناء النوم",
+    "What is the name of the female Shinigami who protects Misa?|ما اسم الشينيغامي التي حمت ميسا؟/Rem|ريم/Gelus|جيلوس/Sidoh|سيدو/Nu|نو",
+    "What is L's real family name?|ما اسم عائلة إل الحقيقي؟/Lawliet|لولايت/Yagami|ياغامي/River|ريفر/Wammy|وامي",
+  ]),
+  ...tough("db", [
+    "What is Goku's Saiyan birth name?|ما اسم غوكو الأصلي؟/Kakarot|كاكاروت/Raditz|راديتز/Bardock|باردوك/Nappa|نابا",
+    "Who is Goku's Saiyan brother?|من أخو غوكو السايان؟/Raditz|راديتز/Turles|تيرليس/Nappa|نابا/Broly|برولي",
+    "Who created Dragon Ball?|من مؤلف دراغون بول؟/Akira Toriyama|أكيرا تورياما/Eiichiro Oda|إيتشيرو أودا/Yoshihiro Togashi|توغاشي/Masashi Kishimoto|كيشيموتو",
+  ]),
+  ...tough("mc", [
+    "How many obsidian blocks are the minimum for a Nether portal?|ما أقل عدد أوبسيديان لبوابة العالم السفلي؟/10/12/14/8",
+    "How many Eyes of Ender fill an empty End portal frame?|كم عين إندر لإكمال بوابة The End؟/12/9/10/16",
+    "Who originally created Minecraft?|من صنع ماين كرافت أصلاً؟/Notch|نوتش/Jeb|جيب/C418/Dinnerbone|دينربون",
+  ]),
+  ...tough("gta", [
+    "In which year was GTA V first released?|في أي عام صدرت GTA V؟/2013/2012/2014/2015",
+    "What is Franklin's dog called?|ما اسم كلب فرانكلين؟/Chop|تشوب/Rex|ريكس/Sam|سام/Brutus|بروتوس",
+    "Which GTA is set in 1986?|أي GTA تدور أحداثها عام 1986؟/Vice City|فايس سيتي/San Andreas|سان أندرياس/GTA III/Liberty City Stories",
+  ]),
+  ...tough("off", [
+    "What is Michael's award show called?|ما اسم حفل جوائز مايكل؟/The Dundies|الدنديز/The Scotties|السكوتيز/The Paper Awards|جوائز الورق/The Mikeys|المايكيز",
+    "What is Angela's favourite kind of pet?|ما الحيوان الذي تحبه أنجيلا؟/Cats|القطط/Dogs|الكلاب/Birds|الطيور/Rabbits|الأرانب",
+    "What is Jan's family name?|ما اسم عائلة جان؟/Levinson|ليفنسون/Bernard|برنارد/Flax|فلاكس/Hudson|هدسون",
+  ]),
+  ...tough("boy", [
+    "What is Butcher's wife called?|ما اسم زوجة بوتشر؟/Becca|بيكا/Grace|غريس/Maeve|ميف/Madelyn|مادلين",
+    "What is Homelander's son called?|ما اسم ابن هوملاندر؟/Ryan|رايان/John|جون/Teddy|تيدي/Lenny|ليني",
+    "What is Butcher's dog called?|ما اسم كلب بوتشر؟/Terror|تيرور/Chop|تشوب/Brutus|بروتوس/Spike|سبايك",
+  ]),
+  ...tough("peak", [
+    "What is the Shelbys' pub called?|ما اسم حانة آل شيلبي؟/The Garrison|الغاريسون/The Crown|التاج/The Marquis|الماركيز/The Black Swan|البجعة السوداء",
+    "Which inspector is sent to Birmingham in season 1?|من المفتش المرسل في الموسم الأول؟/Campbell|كامبل/Moss|موس/Sabini|سابيني/Kimber|كيمبر",
+    "What is Tommy's first wife called?|ما اسم زوجة تومي الأولى؟/Grace|غريس/Lizzie|ليزي/May|ماي/Tatiana|تاتيانا",
+  ]),
+  ...tough("ucl", [
+    "Who won the 2004 Champions League?|من فاز بدوري الأبطال 2004؟/Porto|بورتو/Monaco|موناكو/AC Milan|ميلان/Valencia|فالنسيا",
+    "Who scored the winning volley in the 2002 final?|من سجل الهدف الطائر في نهائي 2002؟/Zidane|زيدان/Raúl|راؤول/Figo|فيغو/Lúcio|لوسيو",
+    "Which club won the first European Cup final in 1956?|من فاز بأول نهائي أوروبي 1956؟/Real Madrid|ريال مدريد/Reims|رانس/AC Milan|ميلان/Benfica|بنفيكا",
+  ]),
+);
