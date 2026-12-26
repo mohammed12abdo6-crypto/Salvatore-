@@ -41,6 +41,7 @@ export default function Board({ lang }: { lang: Lang }) {
   const t = (s: string) => tr(s, lang);
   const [step, setStep] = useState<"cats" | "teams" | "game">("cats");
   const [picked, setPicked] = useState<Cat[]>([]);
+  const [search, setSearch] = useState("");
   const [teams, setTeams] = useState<Team[]>([newTeam(), newTeam()]);
   const [hide, setHide] = useState(true);
   const [timed, setTimed] = useState(true);
@@ -137,7 +138,10 @@ export default function Board({ lang }: { lang: Lang }) {
   // 1. Categories
   if (step === "cats") return (
     <div className="space-y-4">
-      {groups.map(group => (
+      <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder={t("Search categories|ابحث عن فئة")}
+        aria-label={t("Search categories|ابحث عن فئة")} className="w-full rounded-xl border border-white/10 bg-black px-4 py-3" />
+      {groups.map(group => ({ ...group, items: group.items.filter(([id]) => categories.find(x => x.id === id)!.name.toLowerCase().includes(search.trim().toLowerCase())) }))
+        .filter(group => group.items.length > 0).map(group => (
         <section key={group.name}>
           <h2 className="mb-3 border-b border-purple-500/40 pb-2 text-xl font-black">
             {t(group.name)} <span className="text-sm font-normal text-zinc-400">{group.items.length} {t("categories|فئات")}</span>

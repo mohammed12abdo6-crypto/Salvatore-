@@ -1,6 +1,6 @@
 export type Lang = "en" | "ar";
 export type Level = 0 | 1 | 2 | 3;
-export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci" | "mar" | "dis" | "op" | "dn" | "db" | "mc" | "gta" | "off" | "boy" | "peak" | "ucl" | "parks" | "ted" | "lucy" | "honey" | "bbt" | "himym" | "snl" | "norton" | "house" | "sher" | "luther" | "hann" | "lod" | "broad" | "ment" | "pitt" | "omitb" | "atla" | "rm" | "earth" | "sfu" | "hitch" | "sop" | "wire" | "bcs" | "mad" | "cher" | "bob" | "succ" | "td" | "amer" | "fargo" | "dex" | "slow" | "left" | "silo" | "loki" | "rop" | "knight" | "spn" | "tz" | "dune";
+export type Cat = "tvd" | "twd" | "got" | "st" | "val" | "rl" | "bb" | "pb" | "sq" | "aot" | "nar" | "fb" | "emo" | "scn" | "mov" | "ser" | "hp" | "mh" | "fr" | "flag" | "cap" | "sci" | "mar" | "dis" | "op" | "dn" | "db" | "mc" | "gta" | "off" | "boy" | "peak" | "ucl" | "parks" | "ted" | "lucy" | "honey" | "bbt" | "himym" | "snl" | "norton" | "house" | "sher" | "luther" | "hann" | "lod" | "broad" | "ment" | "pitt" | "omitb" | "atla" | "rm" | "earth" | "sfu" | "hitch" | "sop" | "wire" | "bcs" | "mad" | "cher" | "bob" | "succ" | "td" | "amer" | "fargo" | "dex" | "slow" | "left" | "silo" | "loki" | "rop" | "knight" | "spn" | "tz" | "dune" | "hotd" | "witch" | "wot" | "vik" | "tlk" | "sab" | "hdm" | "merl" | "outl" | "arc" | "sand" | "umb" | "dark" | "ww" | "tlou" | "mand" | "andor" | "sho" | "fall" | "spar" | "lotr1" | "lotr2" | "lotr3" | "hob" | "dunef" | "sw" | "glad" | "brave" | "troy" | "s300" | "koh" | "narn" | "potc" | "avat" | "httyd" | "pan" | "bride" | "conan" | "warc" | "max";
 // Text is "English|العربية"; without "|" it is shown the same in both languages.
 // The FIRST option is always the correct one (options are shuffled in the game).
 export type Q = { cat: Cat; level: Level; q: string; a: string[]; tough?: boolean }; // tough = the 500 board tier
@@ -81,6 +81,46 @@ export const categories: { id: Cat; name: string; icon: string }[] = [
   { id: "spn", name: "Supernatural", icon: "👻" },
   { id: "tz", name: "The Twilight Zone", icon: "🌓" },
   { id: "dune", name: "Dune: Prophecy", icon: "🏜️" },
+  { id: "hotd", name: "House of the Dragon", icon: "🐲" },
+  { id: "witch", name: "The Witcher", icon: "🐺" },
+  { id: "wot", name: "The Wheel of Time", icon: "☸️" },
+  { id: "vik", name: "Vikings", icon: "🪓" },
+  { id: "tlk", name: "The Last Kingdom", icon: "🏹" },
+  { id: "sab", name: "Shadow and Bone", icon: "🌑" },
+  { id: "hdm", name: "His Dark Materials", icon: "🧭" },
+  { id: "merl", name: "Merlin", icon: "🧙" },
+  { id: "outl", name: "Outlander", icon: "🏴" },
+  { id: "arc", name: "Arcane", icon: "🔮" },
+  { id: "sand", name: "The Sandman", icon: "⏳" },
+  { id: "umb", name: "The Umbrella Academy", icon: "☂️" },
+  { id: "dark", name: "Dark", icon: "🕳️" },
+  { id: "ww", name: "Westworld", icon: "🤠" },
+  { id: "tlou", name: "The Last of Us", icon: "🍄" },
+  { id: "mand", name: "The Mandalorian", icon: "🪖" },
+  { id: "andor", name: "Andor", icon: "🚀" },
+  { id: "sho", name: "Shōgun", icon: "⛩️" },
+  { id: "fall", name: "Fallout", icon: "☢️" },
+  { id: "spar", name: "Spartacus", icon: "🛡️" },
+  { id: "lotr1", name: "Fellowship of the Ring", icon: "💍" },
+  { id: "lotr2", name: "The Two Towers", icon: "🏰" },
+  { id: "lotr3", name: "Return of the King", icon: "👑" },
+  { id: "hob", name: "The Hobbit", icon: "🗻" },
+  { id: "dunef", name: "Dune (films)|ديون (الأفلام)", icon: "🪱" },
+  { id: "sw", name: "Star Wars", icon: "⚔️" },
+  { id: "glad", name: "Gladiator", icon: "🏟️" },
+  { id: "brave", name: "Braveheart", icon: "🗡️" },
+  { id: "troy", name: "Troy|طروادة", icon: "🐴" },
+  { id: "s300", name: "300", icon: "🔱" },
+  { id: "koh", name: "Kingdom of Heaven|مملكة السماء", icon: "🕌" },
+  { id: "narn", name: "Narnia|نارنيا", icon: "🦁" },
+  { id: "potc", name: "Pirates of the Caribbean|قراصنة الكاريبي", icon: "🏴‍☠️" },
+  { id: "avat", name: "Avatar (film)|أفاتار (الفيلم)", icon: "🌿" },
+  { id: "httyd", name: "How to Train Your Dragon|كيف تروض تنينك", icon: "🐉" },
+  { id: "pan", name: "Pan's Labyrinth|متاهة بان", icon: "🌀" },
+  { id: "bride", name: "The Princess Bride|الأميرة العروس", icon: "👸" },
+  { id: "conan", name: "Conan the Barbarian|كونان البربري", icon: "💪" },
+  { id: "warc", name: "Warcraft", icon: "🪓" },
+  { id: "max", name: "Mad Max: Fury Road|ماد ماكس", icon: "🏜️" },
 ];
 
 const make = (cat: Cat, rows: [Level, string, ...string[]][]): Q[] =>
@@ -667,6 +707,8 @@ export const groups: { name: string; items: [Cat, string][] }[] = [
   { name: "Docs & Classics|وثائقي وكلاسيكيات", items: [["earth", "Docs and classics|وثائقي وقديم"], ["sfu", "Docs and classics|وثائقي وقديم"], ["hitch", "Docs and classics|وثائقي وقديم"]] },
   { name: "Drama|دراما", items: [["sop", "Crime, power and history|جريمة وسلطة وتاريخ"], ["wire", "Crime, power and history|جريمة وسلطة وتاريخ"], ["bcs", "Crime, power and history|جريمة وسلطة وتاريخ"], ["mad", "Crime, power and history|جريمة وسلطة وتاريخ"], ["cher", "Crime, power and history|جريمة وسلطة وتاريخ"], ["bob", "Crime, power and history|جريمة وسلطة وتاريخ"], ["succ", "Crime, power and history|جريمة وسلطة وتاريخ"], ["td", "Crime, power and history|جريمة وسلطة وتاريخ"], ["amer", "Crime, power and history|جريمة وسلطة وتاريخ"], ["fargo", "Crime, power and history|جريمة وسلطة وتاريخ"], ["dex", "Crime, power and history|جريمة وسلطة وتاريخ"], ["slow", "Crime, power and history|جريمة وسلطة وتاريخ"], ["left", "Crime, power and history|جريمة وسلطة وتاريخ"]] },
   { name: "Fantasy & Sci-Fi|خيال وخيال علمي", items: [["silo", "Other worlds and powers|عوالم وقوى خارقة"], ["loki", "Other worlds and powers|عوالم وقوى خارقة"], ["rop", "Other worlds and powers|عوالم وقوى خارقة"], ["knight", "Other worlds and powers|عوالم وقوى خارقة"], ["spn", "Other worlds and powers|عوالم وقوى خارقة"], ["tz", "Other worlds and powers|عوالم وقوى خارقة"], ["dune", "Other worlds and powers|عوالم وقوى خارقة"]] },
+  { name: "Epic Series|مسلسلات ملحمية", items: [["hotd", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["witch", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["wot", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["vik", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["tlk", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["sab", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["hdm", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["merl", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["outl", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["arc", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["sand", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["umb", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["dark", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["ww", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["tlou", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["mand", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["andor", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["sho", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["fall", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"], ["spar", "Kingdoms, magic and adventure|ممالك وسحر ومغامرة"]] },
+  { name: "Epic Movies|أفلام ملحمية", items: [["lotr1", "Big screen epics|ملاحم السينما"], ["lotr2", "Big screen epics|ملاحم السينما"], ["lotr3", "Big screen epics|ملاحم السينما"], ["hob", "Big screen epics|ملاحم السينما"], ["dunef", "Big screen epics|ملاحم السينما"], ["sw", "Big screen epics|ملاحم السينما"], ["glad", "Big screen epics|ملاحم السينما"], ["brave", "Big screen epics|ملاحم السينما"], ["troy", "Big screen epics|ملاحم السينما"], ["s300", "Big screen epics|ملاحم السينما"], ["koh", "Big screen epics|ملاحم السينما"], ["narn", "Big screen epics|ملاحم السينما"], ["potc", "Big screen epics|ملاحم السينما"], ["avat", "Big screen epics|ملاحم السينما"], ["httyd", "Big screen epics|ملاحم السينما"], ["pan", "Big screen epics|ملاحم السينما"], ["bride", "Big screen epics|ملاحم السينما"], ["conan", "Big screen epics|ملاحم السينما"], ["warc", "Big screen epics|ملاحم السينما"], ["max", "Big screen epics|ملاحم السينما"]] },
   { name: "Movies|أفلام", items: [["dis", "Classic animated stories|قصص الرسوم الكلاسيكية"], ["mar", "Heroes, villains and stones|أبطال وأشرار وأحجار"], 
     ["mov", "Actors, directors and stories|ممثلون ومخرجون وقصص"], ["hp", "Hogwarts and magic|هوغوورتس والسحر"],
     ["emo", "Guess the title from emojis|خمّن العنوان من الإيموجي"], ["scn", "Name it from a described moment|اعرفه من وصف المشهد"] ] },
@@ -1258,5 +1300,411 @@ openQuestions.push(
   ...tough("dune", [
     "Who plays Desmond Hart?|من يمثل ديزموند هارت؟/Travis Fimmel/Mark Strong/Josh Heuston/Chris Mason",
     "About how many years before Paul Atreides is it set?|قبل بول أتريديس بكم سنة تقريباً؟/10,000/1,000/100/50,000",
+  ]),
+);
+
+openQuestions.push(
+  ...six("hotd", [
+    "Which family is the show mainly about?|عن أي عائلة يدور المسلسل أساساً؟/Targaryen/Stark/Lannister/Tyrell",
+    "What creatures do they ride?|ماذا يركبون؟/Dragons/Horses only/Griffins/Elephants",
+    "Who is King Viserys's daughter and heir?|من ابنة الملك فيسيرس ووريثته؟/Rhaenyra/Alicent/Rhaenys/Helaena",
+    "Who is Rhaenyra's uncle and later husband?|من عم رينيرا وزوجها لاحقاً؟/Daemon/Aemond/Criston/Laenor",
+  ]),
+  ...six("witch", [
+    "What is the witcher's name?|ما اسم الويتشر؟/Geralt/Jaskier/Vesemir/Eskel",
+    "What colour is Geralt's hair?|ما لون شعر جيرالت؟/White/Black/Red/Blond",
+    "Who is the powerful sorceress Geralt loves?|من الساحرة التي يحبها جيرالت؟/Yennefer/Triss/Fringilla/Calanthe",
+    "What is Geralt's horse called?|ما اسم حصان جيرالت؟/Roach/Shadowfax/Spirit/Pegasus",
+  ]),
+  ...six("wot", [
+    "What kind of story is it?|ما نوع القصة؟/Fantasy/Police drama/Sitcom/Western",
+    "Who plays Moiraine?|من تمثل موارين؟/Rosamund Pike/Cate Blanchett/Emilia Clarke/Eva Green",
+    "What is the order of women who use magic called?|ما اسم جماعة النساء الساحرات؟/Aes Sedai/Bene Gesserit/Night Sisters/Grisha",
+    "Who turns out to be the Dragon Reborn?|من يتضح أنه التنين المولود من جديد؟/Rand/Mat/Perrin/Lan",
+  ]),
+  ...six("vik", [
+    "Who is the main hero at the start?|من البطل في البداية؟/Ragnar/Rollo/Floki/Bjorn",
+    "How do the Vikings mostly travel to raid?|كيف يسافر الفايكنغ للغزو غالباً؟/Longships/Balloons/Trains/Camels",
+    "Who is Ragnar's first wife, a shieldmaiden?|من زوجة راغنار الأولى المحاربة؟/Lagertha/Aslaug/Siggy/Porunn",
+    "Who is the boat builder friend of Ragnar?|من صديق راغنار صانع القوارب؟/Floki/Rollo/Torstein/Arne",
+  ]),
+  ...six("tlk", [
+    "Who is the main character?|من الشخصية الرئيسية؟/Uhtred/Alfred/Ragnar/Leofric",
+    "In which country is most of it set?|في أي بلد تدور أغلب الأحداث؟/England/France/Spain/Russia",
+    "Which king does Uhtred serve early on?|أي ملك يخدمه أوتريد في البداية؟/Alfred/Harold/Arthur/Richard",
+    "Which fortress home does Uhtred want back?|أي قلعة يريد أوتريد استعادتها؟/Bebbanburg/Winchester/Eoferwic/Camelot",
+  ]),
+  ...six("sab", [
+    "Who is the main heroine?|من البطلة؟/Alina/Inej/Nina/Genya",
+    "What power does Alina discover?|ما القوة التي تكتشفها ألينا؟/Summoning light/Controlling fire/Flying/Invisibility",
+    "What are the magic users called?|ماذا يسمى أصحاب السحر؟/Grisha/Aes Sedai/Jedi/Witchers",
+    "What is the dark wall of shadow called?|ما اسم جدار الظلام؟/The Fold/The Wall/The Veil/The Mist",
+  ]),
+  ...six("hdm", [
+    "Who is the young heroine?|من البطلة الصغيرة؟/Lyra/Mary/Serafina/Marisa",
+    "What animal-shaped companion does each person have?|ماذا يرافق كل إنسان على شكل حيوان؟/A daemon/A patronus/A familiar ghost/A droid",
+    "What truth-telling device does Lyra carry?|ما الجهاز الكاشف للحقيقة مع ليرا؟/Alethiometer/Palantír/Time-turner/Compass of Kings",
+    "What is Iorek?|ما هو إيورك؟/An armoured bear/A dragon/A wolf/A giant",
+  ]),
+  ...six("merl", [
+    "Which prince does Merlin serve?|أي أمير يخدمه ميرلين؟/Arthur/Lancelot/Gawain/Uther",
+    "What is Merlin's secret?|ما سر ميرلين؟/He has magic/He is a prince/He is a dragon/He cannot read",
+    "What is Arthur's kingdom called?|ما اسم مملكة آرثر؟/Camelot/Narnia/Avalon/Gondor",
+    "Who is Arthur's father, the king?|من والد آرثر الملك؟/Uther/Gaius/Leon/Agravaine",
+  ]),
+  ...six("outl", [
+    "Which country does Claire travel back in time in?|في أي بلد تسافر كلير إلى الماضي؟/Scotland/Ireland/Norway/Italy",
+    "What is Claire's job during the war?|ما عمل كلير وقت الحرب؟/Nurse/Pilot/Spy/Teacher",
+    "Which Highlander does Claire marry in the past?|من المحارب الذي تتزوجه في الماضي؟/Jamie/Dougal/Murtagh/Colum",
+    "What sends Claire back in time?|ما الذي أعادها في الزمن؟/Standing stones/A mirror/A watch/A storm at sea",
+  ]),
+  ...six("arc", [
+    "Which game is Arcane based on?|على أي لعبة بُني أركين؟/League of Legends/Valorant/Overwatch/Dota 2",
+    "Who is Vi's sister?|من أخت فاي؟/Jinx/Caitlyn/Mel/Ekko",
+    "What is the rich upper city called?|ما اسم المدينة العليا الغنية؟/Piltover/Zaun/Demacia/Noxus",
+    "What was Jinx's childhood name?|ما اسم جينكس في طفولتها؟/Powder/Violet/Sparks/Pixie",
+  ]),
+  ...six("sand", [
+    "What does the main character rule?|ماذا يحكم البطل؟/Dreams/The sea/Fire/Time",
+    "Who wrote the comics?|من مؤلف القصص المصورة؟/Neil Gaiman/Alan Moore/Stan Lee/Frank Miller",
+    "What is the hero also called?|ما الاسم الآخر للبطل؟/Morpheus/Hypnos/Thanatos/Orpheus",
+    "Who is Dream's cheerful older sister?|من أخت الحلم الكبرى المرحة؟/Death/Desire/Despair/Delirium",
+  ]),
+  ...six("umb", [
+    "What is special about the siblings?|ما المميز في الإخوة؟/They have powers/They are aliens only/They are pirates/They are robots",
+    "What do they try to stop?|ماذا يحاولون إيقافه؟/The apocalypse/A bank robbery/A war game/A flood",
+    "Which sibling can jump through space and time?|أي أخ يقفز عبر المكان والزمن؟/Five/Luther/Diego/Klaus",
+    "Which sibling can talk to the dead?|أي أخ يكلم الموتى؟/Klaus/Diego/Allison/Five",
+  ]),
+  ...six("dark", [
+    "What is the key idea of the show?|ما الفكرة الأساسية؟/Time travel/Zombies/Vampires/Space war",
+    "Which language was it made in?|بأي لغة صُنع؟/German/Swedish/Danish/French",
+    "What is the town called?|ما اسم البلدة؟/Winden/Hawkins/Twin Peaks/Eureka",
+    "Who is the main young character?|من الشاب البطل؟/Jonas/Ulrich/Bartosz/Magnus",
+  ]),
+  ...six("ww", [
+    "What is Westworld?|ما هو ويستوورلد؟/A theme park/A school/A prison/A planet",
+    "What are the hosts?|ما هم المضيفون؟/Androids/Ghosts/Aliens/Clowns",
+    "Who is the first host we follow?|من أول مضيفة نتابعها؟/Dolores/Maeve/Clementine/Charlotte",
+    "Who plays Dr. Ford?|من يمثل د. فورد؟/Anthony Hopkins/Ed Harris/Jeffrey Wright/Ian McKellen",
+  ]),
+  ...six("tlou", [
+    "Who plays Joel?|من يمثل جويل؟/Pedro Pascal/Gabriel Luna/Josh Brolin/Nick Offerman",
+    "Who is the girl Joel protects?|من الفتاة التي يحميها جويل؟/Ellie/Tess/Riley/Sarah",
+    "What causes the outbreak?|ما سبب الوباء؟/A fungus/A virus from bats/Radiation/A meteor",
+    "Who plays Ellie?|من تمثل إيلي؟/Bella Ramsey/Millie Bobby Brown/Isabela Merced/Sophie Thatcher",
+  ]),
+  ...six("mand", [
+    "Which universe is it part of?|إلى أي عالم ينتمي؟/Star Wars/Star Trek/Marvel/Dune",
+    "Who is the small green child?|من الطفل الأخضر الصغير؟/Grogu/Yoda/Ewok/Chewie",
+    "What is the hero's name?|ما اسم البطل؟/Din Djarin/Boba Fett/Cara Dune/Cobb Vanth",
+    "What is his rule about the helmet?|ما قاعدته مع الخوذة؟/Don't remove it/Paint it daily/Share it/Wear it only at night",
+  ]),
+  ...six("andor", [
+    "Which universe is Andor in?|في أي عالم أندور؟/Star Wars/Star Trek/Alien/Halo",
+    "Who is the hero?|من البطل؟/Cassian/Han/Luke/Poe",
+    "Which film does the story lead into?|إلى أي فيلم تمهد القصة؟/Rogue One/Solo/The Last Jedi/The Phantom Menace",
+    "Who plays Cassian?|من يمثل كاسيان؟/Diego Luna/Oscar Isaac/Pedro Pascal/Gael García Bernal",
+  ]),
+  ...six("sho", [
+    "In which country is it set?|في أي بلد تدور الأحداث؟/Japan/China/Korea/Thailand",
+    "What is the foreign sailor's nationality?|ما جنسية البحار الأجنبي؟/English/Spanish/Dutch/French",
+    "Who is the powerful lord at the centre?|من السيد القوي محور القصة؟/Toranaga/Ishido/Yabushige/Omi",
+    "Who translates for Blackthorne?|من تترجم لبلاكثورن؟/Mariko/Fuji/Ochiba/Kiku",
+  ]),
+  ...six("fall", [
+    "What is Fallout based on?|على ماذا بُني فولاوت؟/A video game/A board game/A comic/A song",
+    "Where do the vault dwellers live?|أين يعيش سكان الخزنة؟/Underground/In the sky/Under the sea/On the Moon",
+    "What is the vault woman's name?|ما اسم الفتاة الخارجة من الخزنة؟/Lucy/Norm/Rose/Betty",
+    "Who plays the Ghoul?|من يمثل الغول؟/Walton Goggins/Kyle MacLachlan/Aaron Moten/Michael Emerson",
+  ]),
+  ...six("spar", [
+    "What is Spartacus forced to become?|ماذا يُجبر سبارتاكوس أن يصير؟/A gladiator/A sailor/A senator/A priest",
+    "Against which power does he rebel?|ضد من يثور؟/Rome/Greece/Persia/Egypt",
+    "Who owns the gladiator school?|من صاحب مدرسة المصارعين؟/Batiatus/Glaber/Crassus/Solonius",
+    "Who is the champion gladiator from Gaul?|من المصارع البطل الغالي؟/Crixus/Gannicus/Agron/Doctore",
+  ]),
+  ...six("lotr1", [
+    "Who must carry the Ring?|من عليه حمل الخاتم؟/Frodo/Sam/Aragorn/Gandalf",
+    "What is the Hobbits' home region?|ما موطن الهوبيت؟/The Shire/Rohan/Gondor/Rivendell",
+    "Who is Frodo's gardener friend?|من البستاني صديق فرودو؟/Sam/Merry/Pippin/Bilbo",
+    "Which wizard betrays Gandalf?|أي ساحر يخون غاندالف؟/Saruman/Radagast/Elrond/Gríma",
+  ]),
+  ...six("lotr2", [
+    "Who guides Frodo toward Mordor?|من يقود فرودو نحو موردور؟/Gollum/Faramir/Treebeard/Éomer",
+    "How does Gandalf return?|بأي لقب يعود غاندالف؟/Gandalf the White/Gandalf the Red/Gandalf the Blue/Gandalf the Black",
+    "Where is the great battle fought?|أين المعركة الكبرى؟/Helm's Deep/Minas Tirith/The Black Gate/Moria",
+    "What are the walking tree creatures called?|ماذا تسمى الأشجار الماشية؟/Ents/Orcs/Elves/Trolls",
+  ]),
+  ...six("lotr3", [
+    "Where must the Ring be destroyed?|أين يجب تدمير الخاتم؟/Mount Doom/Helm's Deep/Rivendell/The Shire",
+    "Who is crowned king?|من يُتوَّج ملكاً؟/Aragorn/Boromir/Théoden/Frodo",
+    "What giant spider attacks Frodo?|ما اسم العنكبوت العملاق؟/Shelob/Aragog/Ungoliant/Arachne",
+    "Who kills the Witch-king?|من تقتل ملك السحر؟/Éowyn/Arwen/Galadriel/Gimli",
+  ]),
+  ...six("hob", [
+    "Who is the hobbit hero?|من الهوبيت البطل؟/Bilbo/Frodo/Sam/Pippin",
+    "What is the dragon called?|ما اسم التنين؟/Smaug/Drogon/Toothless/Saphira",
+    "Who leads the dwarves?|من قائد الأقزام؟/Thorin/Gimli/Balin/Dwalin",
+    "Who does Bilbo play riddles with?|مع من يلعب بيلبو الألغاز؟/Gollum/Smaug/Thranduil/Beorn",
+  ]),
+  ...six("dunef", [
+    "What is the desert planet?|ما الكوكب الصحراوي؟/Arrakis/Caladan/Tatooine/Giedi Prime",
+    "What giant creatures live in the sand?|ما المخلوقات العملاقة في الرمل؟/Sandworms/Dragons/Scorpions/Snakes",
+    "Who is the main hero?|من البطل؟/Paul/Duncan/Gurney/Feyd",
+    "What valuable substance is mined there?|ما المادة الثمينة المستخرجة؟/Spice/Gold/Oil/Vibranium",
+  ]),
+  ...six("sw", [
+    "What weapon do the Jedi use?|ما سلاح الجيداي؟/Lightsaber/Blaster rifle/Bow/Axe",
+    "Who is Luke's father?|من والد لوك؟/Darth Vader/Obi-Wan/Yoda/Han",
+    "What is Han Solo's ship?|ما اسم سفينة هان سولو؟/Millennium Falcon/X-wing/Death Star/Slave I",
+    "Who is Luke's twin sister?|من توأم لوك؟/Leia/Padmé/Rey/Ahsoka",
+  ]),
+  ...six("glad", [
+    "Where do gladiators fight in Rome at the climax?|أين يقاتل المصارعون في روما؟/The Colosseum/The Pantheon/The Forum/The Senate",
+    "Who plays Maximus?|من يمثل ماكسيموس؟/Russell Crowe/Mel Gibson/Brad Pitt/Gerard Butler",
+    "Who is the villain emperor?|من الإمبراطور الشرير؟/Commodus/Nero/Caligula/Augustus",
+    "Who directed it?|من مخرج الفيلم؟/Ridley Scott/Oliver Stone/Peter Jackson/Wolfgang Petersen",
+  ]),
+  ...six("brave", [
+    "Which country does the hero fight for?|عن أي بلد يقاتل البطل؟/Scotland/Ireland/Wales/France",
+    "Who plays the hero?|من يمثل البطل؟/Mel Gibson/Russell Crowe/Liam Neeson/Sean Connery",
+    "What is the hero's name?|ما اسم البطل؟/William Wallace/Robert Burns/Rob Roy/Macbeth",
+    "Which king is the enemy?|من الملك العدو؟/Edward I/Henry VIII/Richard III/John",
+  ]),
+  ...six("troy", [
+    "What wooden animal is used to enter the city?|بأي حيوان خشبي دخلوا المدينة؟/Horse/Elephant/Lion/Bull",
+    "Who plays Achilles?|من يمثل أخيل؟/Brad Pitt/Eric Bana/Orlando Bloom/Tom Hardy",
+    "Who kills Hector?|من يقتل هيكتور؟/Achilles/Ajax/Odysseus/Agamemnon",
+    "Who runs away with Paris?|من تهرب مع باريس؟/Helen/Briseis/Andromache/Cassandra",
+  ]),
+  ...six("s300", [
+    "Which warriors are the heroes?|من المحاربون الأبطال؟/Spartans/Romans/Vikings/Samurai",
+    "Who is their king?|من ملكهم؟/Leonidas/Alexander/Achilles/Pericles",
+    "Which army do they face?|أي جيش يواجهون؟/Persian/Roman/Egyptian/Mongol",
+    "Who plays Leonidas?|من يمثل ليونيداس؟/Gerard Butler/Michael Fassbender/Sullivan Stapleton/Russell Crowe",
+  ]),
+  ...six("koh", [
+    "Which city is fought over at the end?|على أي مدينة المعركة الأخيرة؟/Jerusalem/Damascus/Cairo/Rome",
+    "Who directed the film?|من مخرج الفيلم؟/Ridley Scott/Peter Jackson/Mel Gibson/James Cameron",
+    "Who plays the hero Balian?|من يمثل باليان؟/Orlando Bloom/Brad Pitt/Christian Bale/Heath Ledger",
+    "Which Muslim leader appears?|من القائد المسلم في الفيلم؟/Saladin/Baybars/Nur al-Din/Qutuz",
+  ]),
+  ...six("narn", [
+    "How do the children first enter Narnia?|كيف يدخل الأطفال نارنيا أول مرة؟/Through a wardrobe/Through a mirror/By train/By a ring box",
+    "What is the great lion called?|ما اسم الأسد العظيم؟/Aslan/Simba/Leo/Mufasa",
+    "Who is the villain in the first film?|من شريرة الفيلم الأول؟/The White Witch/The Red Queen/Maleficent/The Sea Hag",
+    "Which child discovers Narnia first?|أي طفل يكتشف نارنيا أولاً؟/Lucy/Susan/Edmund/Peter",
+  ]),
+  ...six("potc", [
+    "Who is the eccentric captain?|من القبطان غريب الأطوار؟/Jack Sparrow/Barbossa/Will Turner/Davy Jones",
+    "What is Jack's ship called?|ما اسم سفينة جاك؟/Black Pearl/Flying Dutchman/Queen Anne's Revenge/Interceptor",
+    "Who plays Elizabeth Swann?|من تمثل إليزابيث؟/Keira Knightley/Natalie Portman/Penélope Cruz/Kaya Scodelario",
+    "Who has a tentacle face?|من صاحب الوجه ذي المجسات؟/Davy Jones/Barbossa/Blackbeard/Salazar",
+  ]),
+  ...six("avat", [
+    "What colour are the Na'vi?|ما لون النافي؟/Blue/Green/Red/Yellow",
+    "Who directed it?|من مخرج الفيلم؟/James Cameron/Steven Spielberg/George Lucas/Peter Jackson",
+    "What is the moon called?|ما اسم القمر؟/Pandora/Endor/Titan/Arrakis",
+    "Who is the main hero?|من البطل؟/Jake Sully/Miles Quaritch/Norm/Spider",
+  ]),
+  ...six("httyd", [
+    "What is the black dragon called?|ما اسم التنين الأسود؟/Toothless/Smaug/Mushu/Spyro",
+    "Who is the young Viking hero?|من الفايكنغ الصغير البطل؟/Hiccup/Snotlout/Fishlegs/Tuffnut",
+    "What kind of dragon is Toothless?|ما نوع توثلس؟/Night Fury/Deadly Nadder/Gronckle/Monstrous Nightmare",
+    "What is the village called?|ما اسم القرية؟/Berk/Arendelle/Dale/Bree",
+  ]),
+  ...six("pan", [
+    "Who is the young heroine?|من البطلة الصغيرة؟/Ofelia/Mercedes/Carmen/Alice",
+    "What language is the film in?|بأي لغة الفيلم؟/Spanish/French/Italian/English",
+    "Who directed it?|من مخرج الفيلم؟/Guillermo del Toro/Alfonso Cuarón/Tim Burton/Pedro Almodóvar",
+    "In which country is it set?|في أي بلد تدور الأحداث؟/Spain/Mexico/Argentina/Portugal",
+  ]),
+  ...six("bride", [
+    "Who is the princess?|من الأميرة؟/Buttercup/Fiona/Giselle/Aurora",
+    "What is the farm boy's name?|ما اسم فتى المزرعة؟/Westley/Inigo/Fezzik/Humperdinck",
+    "Who seeks revenge for his father?|من يطلب الثأر لأبيه؟/Inigo Montoya/Westley/Vizzini/Fezzik",
+    "Which actor-wrestler plays Fezzik?|من المصارع الذي مثل فيزيك؟/André the Giant/Hulk Hogan/The Rock/Big Show",
+  ]),
+  ...six("conan", [
+    "Who plays Conan in the 1982 film?|من يمثل كونان في 1982؟/Arnold Schwarzenegger/Sylvester Stallone/Dolph Lundgren/Jason Momoa",
+    "What is Conan's main weapon?|ما سلاح كونان الأساسي؟/A sword/A bow/A whip/A gun",
+    "Who plays Conan in the 2011 film?|من يمثل كونان في 2011؟/Jason Momoa/Dwayne Johnson/Kellan Lutz/Henry Cavill",
+    "Who is the villain of the 1982 film?|من شرير فيلم 1982؟/Thulsa Doom/Khalar Zym/Skeletor/Mumm-Ra",
+  ]),
+  ...six("warc", [
+    "Which company made the games behind the film?|ما الشركة صاحبة اللعبة؟/Blizzard/Riot/Valve/Bethesda",
+    "Which race comes through the portal?|أي جنس يعبر البوابة؟/Orcs/Elves/Dwarves/Goblins only",
+    "What is the human world called?|ما اسم عالم البشر؟/Azeroth/Draenor/Tamriel/Midgard",
+    "Who directed the film?|من مخرج الفيلم؟/Duncan Jones/Sam Raimi/Zack Snyder/Peter Jackson",
+  ]),
+  ...six("max", [
+    "What is the landscape like?|كيف طبيعة المكان؟/A desert wasteland/A jungle/A snowfield/An ocean",
+    "Who directed it?|من مخرج الفيلم؟/George Miller/Michael Bay/James Cameron/Neil Blomkamp",
+    "Who plays Max?|من يمثل ماكس؟/Tom Hardy/Mel Gibson/Nicholas Hoult/Charlie Hunnam",
+    "Who plays Furiosa?|من تمثل فيوريوسا؟/Charlize Theron/Anya Taylor-Joy/Emily Blunt/Rosie Huntington",
+  ]),
+);
+
+openQuestions.push(
+  ...tough("hotd", [
+    "What is Daemon's dragon called?|ما اسم تنين ديمون؟/Caraxes/Syrax/Vhagar/Meleys",
+    "Which huge old dragon does Aemond claim?|أي تنين ضخم عجوز استولى عليه إيموند؟/Vhagar/Balerion/Sunfyre/Seasmoke",
+  ]),
+  ...tough("witch", [
+    "Who wrote the books?|من مؤلف الروايات؟/Andrzej Sapkowski/George R. R. Martin/Brandon Sanderson/Robert Jordan",
+    "Which kingdom is Ciri from?|من أي مملكة سيري؟/Cintra/Nilfgaard/Redania/Temeria",
+  ]),
+  ...tough("wot", [
+    "Who began the book series?|من بدأ سلسلة الروايات؟/Robert Jordan/Brandon Sanderson/Terry Brooks/Terry Goodkind",
+    "Which village do the young heroes come from?|من أي قرية الأبطال الصغار؟/Emond's Field/Winterfell/Hobbiton/Carvahall",
+  ]),
+  ...tough("vik", [
+    "Who plays Ragnar?|من يمثل راغنار؟/Travis Fimmel/Alexander Ludwig/Clive Standen/Gustaf Skarsgård",
+    "Which of Ragnar's sons is called the Boneless?|أي أبناء راغنار يلقب بعديم العظم؟/Ivar/Ubbe/Hvitserk/Sigurd",
+  ]),
+  ...tough("tlk", [
+    "Who wrote the books?|من مؤلف الروايات؟/Bernard Cornwell/Ken Follett/Conn Iggulden/Giles Kristian",
+    "Which kingdom is Alfred's?|ما مملكة ألفريد؟/Wessex/Mercia/Northumbria/East Anglia",
+  ]),
+  ...tough("sab", [
+    "Who wrote the books?|من مؤلفة الروايات؟/Leigh Bardugo/Sarah J. Maas/Victoria Aveyard/Cassandra Clare",
+    "Who leads the Crows gang?|من قائد عصابة الغربان؟/Kaz Brekker/Jesper/Matthias/Wylan",
+  ]),
+  ...tough("hdm", [
+    "Who wrote the books?|من مؤلف الروايات؟/Philip Pullman/C. S. Lewis/J. R. R. Tolkien/Neil Gaiman",
+    "What is Lyra's daemon called?|ما اسم دايمون ليرا؟/Pantalaimon/Hester/Stelmaria/Kirjava",
+  ]),
+  ...tough("merl", [
+    "Who is the court physician who mentors Merlin?|من طبيب البلاط معلم ميرلين؟/Gaius/Kilgharrah/Percival/Elyan",
+    "What is the great dragon called?|ما اسم التنين العظيم؟/Kilgharrah/Aithusa/Smaug/Saphira",
+  ]),
+  ...tough("outl", [
+    "Who wrote the books?|من مؤلفة الروايات؟/Diana Gabaldon/Philippa Gregory/Hilary Mantel/Anya Seton",
+    "Who is the cruel British officer?|من الضابط البريطاني القاسي؟/Black Jack Randall/Lord John Grey/Frank/Rupert",
+  ]),
+  ...tough("arc", [
+    "What is the magic technology called?|ما اسم التقنية السحرية؟/Hextech/Shimmer/Mana/Chemtech core",
+    "Who adopts Jinx and runs the undercity?|من يتبنى جينكس ويحكم المدينة السفلى؟/Silco/Vander/Viktor/Marcus",
+  ]),
+  ...tough("sand", [
+    "Who is Dream's talking raven in season 1?|من غراب الحلم الناطق في الموسم الأول؟/Matthew/Lucien/Merv/Abel",
+    "What is the escaped nightmare with teeth for eyes?|ما الكابوس الهارب صاحب الأسنان مكان العينين؟/The Corinthian/Fiddler's Green/Gault/Brute",
+  ]),
+  ...tough("umb", [
+    "Who is their adoptive father?|من أبوهم بالتبني؟/Reginald Hargreeves/Pogo/Abhijat/Lance",
+    "Who wrote the original comic?|من مؤلف القصة المصورة؟/Gerard Way/Neil Gaiman/Mark Millar/Robert Kirkman",
+  ]),
+  ...tough("dark", [
+    "What is near the town and central to the story?|ما المنشأة القريبة المهمة في القصة؟/A nuclear plant/An airport/A prison/A space centre",
+    "How many years are between each time cycle?|كم سنة بين كل دورة زمنية؟/33/25/50/40",
+  ]),
+  ...tough("ww", [
+    "Who plays the Man in Black?|من يمثل الرجل ذا الأسود؟/Ed Harris/James Marsden/Luke Hemsworth/Aaron Paul",
+    "Who wrote the original 1973 film?|من كتب الفيلم الأصلي 1973؟/Michael Crichton/Stephen King/Isaac Asimov/Philip K. Dick",
+  ]),
+  ...tough("tlou", [
+    "What are the infected with mushroom heads and click sounds?|ما اسم المصابين الذين يصدرون طقطقة؟/Clickers/Runners/Stalkers/Bloaters",
+    "What is Joel's daughter called?|ما اسم ابنة جويل؟/Sarah/Anna/Maria/Dina",
+  ]),
+  ...tough("mand", [
+    "What metal is prized for Mandalorian armour?|ما المعدن الثمين لدروعهم؟/Beskar/Vibranium/Mithril/Kyber",
+    "Who created the series?|من مبتكر المسلسل؟/Jon Favreau/J.J. Abrams/Rian Johnson/Tony Gilroy",
+  ]),
+  ...tough("andor", [
+    "Who plays Luthen Rael?|من يمثل لوثين؟/Stellan Skarsgård/Andy Serkis/Ben Mendelsohn/Forest Whitaker",
+    "Who created the series?|من مبتكر المسلسل؟/Tony Gilroy/Jon Favreau/Dave Filoni/Gareth Edwards",
+  ]),
+  ...tough("sho", [
+    "Who wrote the novel?|من مؤلف الرواية؟/James Clavell/James Michener/Lian Hearn/Eiji Yoshikawa",
+    "Who plays Toranaga in the 2024 series?|من يمثل توراناغا في نسخة 2024؟/Hiroyuki Sanada/Ken Watanabe/Tadanobu Asano/Toshiro Mifune",
+  ]),
+  ...tough("fall", [
+    "What is the armoured military order called?|ما اسم الجماعة العسكرية المدرعة؟/Brotherhood of Steel/Enclave/Raiders/Minutemen",
+    "What number is Lucy's vault?|ما رقم خزنة لوسي؟/33/101/111/76",
+  ]),
+  ...tough("spar", [
+    "Who plays Spartacus in season 1?|من يمثل سبارتاكوس في الموسم الأول؟/Andy Whitfield/Liam McIntyre/Manu Bennett/Dustin Clare",
+    "Which city is the school in?|في أي مدينة المدرسة؟/Capua/Pompeii/Sicily/Neapolis",
+  ]),
+  ...tough("lotr1", [
+    "What creature does Gandalf fight in Moria?|أي مخلوق يقاتله غاندالف في موريا؟/Balrog/Troll/Nazgûl/Warg",
+    "Which member of the Fellowship dies at the end?|من يموت من الرفقة في النهاية؟/Boromir/Legolas/Gimli/Merry",
+  ]),
+  ...tough("lotr2", [
+    "Who is the king of Rohan?|من ملك روهان؟/Théoden/Denethor/Elrond/Thranduil",
+    "Who is the king's poisonous adviser?|من مستشار الملك الخبيث؟/Gríma/Grishnákh/Gothmog/Háma",
+  ]),
+  ...tough("lotr3", [
+    "How many Oscars did the film win?|كم أوسكار فاز به الفيلم؟/11/9/7/13",
+    "Who directed the trilogy?|من مخرج الثلاثية؟/Peter Jackson/James Cameron/Ridley Scott/Guillermo del Toro",
+  ]),
+  ...tough("hob", [
+    "What is the precious gem of the mountain?|ما الجوهرة الثمينة في الجبل؟/Arkenstone/Silmaril/Palantír/Evenstar",
+    "Who kills Smaug?|من يقتل سماوغ؟/Bard/Thorin/Legolas/Bilbo",
+  ]),
+  ...tough("dunef", [
+    "Who directed the recent films?|من مخرج الأفلام الحديثة؟/Denis Villeneuve/Christopher Nolan/David Lynch/Ridley Scott",
+    "What are the desert people called?|ماذا يسمى سكان الصحراء؟/Fremen/Sardaukar/Harkonnens/Jawas",
+  ]),
+  ...tough("sw", [
+    "In which year was the first film released?|في أي عام صدر أول فيلم؟/1977/1975/1980/1983",
+    "On which planet does Luke meet Yoda?|على أي كوكب يقابل لوك يودا؟/Dagobah/Endor/Hoth/Naboo",
+  ]),
+  ...tough("glad", [
+    "Who plays Commodus?|من يمثل كومودوس؟/Joaquin Phoenix/Jude Law/Jared Leto/Eric Bana",
+    "Which emperor favoured Maximus?|أي إمبراطور كان يفضل ماكسيموس؟/Marcus Aurelius/Julius Caesar/Hadrian/Trajan",
+  ]),
+  ...tough("brave", [
+    "Who directed it?|من مخرج الفيلم؟/Mel Gibson/Ridley Scott/Ron Howard/Kevin Costner",
+    "Which Scottish noble later leads at the end?|من النبيل الذي يقود في النهاية؟/Robert the Bruce/Duncan/Mornay/Lochlan",
+  ]),
+  ...tough("troy", [
+    "Who directed the film?|من مخرج الفيلم؟/Wolfgang Petersen/Ridley Scott/Zack Snyder/Oliver Stone",
+    "Who is Hector's father, king of Troy?|من والد هيكتور ملك طروادة؟/Priam/Menelaus/Nestor/Peleus",
+  ]),
+  ...tough("s300", [
+    "Who is the Persian king?|من ملك الفرس في الفيلم؟/Xerxes/Darius/Cyrus/Artaxerxes",
+    "Who wrote the graphic novel?|من مؤلف القصة المصورة؟/Frank Miller/Alan Moore/Mike Mignola/Garth Ennis",
+  ]),
+  ...tough("koh", [
+    "Who plays Saladin?|من يمثل صلاح الدين؟/Ghassan Massoud/Omar Sharif/Amr Waked/Alexander Siddig",
+    "What was Balian's trade at the start?|ما مهنة باليان في البداية؟/Blacksmith/Farmer/Fisherman/Carpenter",
+  ]),
+  ...tough("narn", [
+    "Who wrote the books?|من مؤلف الروايات؟/C. S. Lewis/J. R. R. Tolkien/Roald Dahl/Lewis Carroll",
+    "What is the faun called?|ما اسم الفون؟/Mr. Tumnus/Mr. Beaver/Reepicheep/Trumpkin",
+  ]),
+  ...tough("potc", [
+    "What sea monster serves Davy Jones?|ما وحش البحر الذي يخدم ديفي جونز؟/Kraken/Leviathan/Hydra/Megalodon",
+    "Which cursed treasure drives the first film?|ما الكنز الملعون في الفيلم الأول؟/Aztec gold/Inca silver/Roman coins/Viking rings",
+  ]),
+  ...tough("avat", [
+    "What mineral do humans want?|أي معدن يريده البشر؟/Unobtanium/Vibranium/Adamantium/Beskar",
+    "Who plays Neytiri?|من تمثل نيتيري؟/Zoe Saldaña/Sigourney Weaver/Michelle Rodriguez/Kate Winslet",
+  ]),
+  ...tough("httyd", [
+    "Who is Hiccup's father?|من والد هيكاب؟/Stoick/Gobber/Drago/Eret",
+    "Who wrote the original books?|من مؤلفة الكتب؟/Cressida Cowell/J. K. Rowling/Dav Pilkey/Enid Blyton",
+  ]),
+  ...tough("pan", [
+    "Where are the Pale Man's eyes?|أين عينا الرجل الشاحب؟/In his hands/On his back/On his knees/In his mouth",
+    "Who is the cruel captain?|من النقيب القاسي؟/Vidal/Garcés/Pedro/Ferreiro",
+  ]),
+  ...tough("bride", [
+    "How many fingers does the man Inigo hunts have on one hand?|كم إصبعاً في يد الرجل المطلوب؟/6/4/3/7",
+    "Who directed the film?|من مخرج الفيلم؟/Rob Reiner/Ron Howard/Terry Gilliam/Mel Brooks",
+  ]),
+  ...tough("conan", [
+    "Who created the character?|من ابتكر الشخصية؟/Robert E. Howard/Edgar Rice Burroughs/Michael Moorcock/Fritz Leiber",
+    "Who directed the 1982 film?|من مخرج فيلم 1982؟/John Milius/Richard Fleischer/Ridley Scott/John Boorman",
+  ]),
+  ...tough("warc", [
+    "Who is the orc chieftain hero?|من زعيم الأورك البطل؟/Durotan/Gul'dan/Blackhand/Grommash",
+    "What is the evil green magic called?|ما اسم السحر الأخضر الشرير؟/Fel/Void/Shadowflame/Arcane",
+  ]),
+  ...tough("max", [
+    "What is the tyrant called?|ما اسم الطاغية؟/Immortan Joe/Dementus/Lord Humungus/Toecutter",
+    "What is Furiosa's big truck called?|ما اسم شاحنة فيوريوسا؟/War Rig/Gigahorse/Doof Wagon/Interceptor",
   ]),
 );
