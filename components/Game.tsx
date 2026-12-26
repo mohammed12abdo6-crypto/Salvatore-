@@ -23,7 +23,7 @@ const chip = (on: boolean) =>
 
 export default function Game() {
   const [lang, setLang] = useState<Lang>("en");
-  const [screen, setScreen] = useState<"home" | "play" | "end" | "board" | "teams">("home");
+  const [screen, setScreen] = useState<"home" | "play" | "end" | "board" | "teams" | "setup">("home");
   const [mode, setMode] = useState<Mode>("classic");
   const [cat, setCat] = useState<Cat | "all">("all");
   const [level, setLevel] = useState<Level>(0);
@@ -106,25 +106,23 @@ export default function Game() {
       </header>
 
       {screen === "home" && (
+        <div className="flex flex-1 flex-col justify-center gap-4">
+          <p className="text-center text-lg text-zinc-300">{t(ui.tagline)}</p>
+          <button onClick={() => setScreen("teams")} className={primary}>🎲 {t("Question board|لوحة الأسئلة")}</button>
+          {(["classic", "guess"] as const).map(m => (
+            <button key={m} onClick={() => { setMode(m); setCat("all"); setScreen("setup"); }} className={`w-full ${chip(false)}`}>{t(ui[m])}</button>
+          ))}
+        </div>
+      )}
+
+      {screen === "setup" && (
         <>
-          <p className="text-lg text-zinc-300">{t(ui.tagline)}</p>
-          <button onClick={() => setScreen("teams")} className="w-full rounded-2xl border border-purple-400 bg-gradient-to-br from-purple-700 to-purple-950 p-5 text-start">
-            <span className="block text-xl font-black">🎲 {t("Question board|لوحة الأسئلة")}</span>
-            <span className="text-sm text-purple-100">{t("2 teams · 6 categories · bomb and double points|فريقان · 6 فئات · قنبلة ونقاط مضاعفة")}</span>
-          </button>
-          <section className={card}>
-            <h2 className="mb-2 text-sm text-zinc-400">{t(ui.mode)}</h2>
-            <div className="grid grid-cols-2 gap-2">
-              {(["classic", "guess"] as const).map(m => (
-                <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)} className={chip(mode === m)}>{t(ui[m])}</button>
-              ))}
-            </div>
-          </section>
+          <h2 className="text-xl font-black">{t(ui[mode])}</h2>
           <section className={card}>
             <h2 className="mb-2 text-sm text-zinc-400">{t(ui.category)}</h2>
             <div className="grid grid-cols-2 gap-2">
               <button aria-pressed={cat === "all"} onClick={() => setCat("all")} className={`col-span-2 ${chip(cat === "all")}`}>✨ {t(ui.all)}</button>
-              {categories.map(c => (
+              {categories.filter(c => mode === "classic" || characters.some(q => q.cat === c.id)).map(c => (
                 <button key={c.id} aria-pressed={cat === c.id} onClick={() => setCat(c.id)} className={chip(cat === c.id)}>{c.icon} {t(c.name)}</button>
               ))}
             </div>
@@ -138,6 +136,7 @@ export default function Game() {
             </div>
           </section>
           <button onClick={start} disabled={!pool.length} className={`${primary} disabled:opacity-40`}>{t(ui.start)}</button>
+          <button onClick={() => setScreen("home")} className="text-sm text-zinc-500">{t(ui.home)}</button>
         </>
       )}
 
